@@ -1,0 +1,10 @@
+node_modules
+.next
+out
+dist
+dist-ssr
+.data
+.shots
+*.local
+.DS_Store
+*.tsbuildinfo

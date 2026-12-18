@@ -1,0 +1,3 @@
+# Inko uses pnpm 11. Newly published transitive dependencies (e.g. floating-ui,
+# playwright-core) are allowed immediately so installs stay reproducible from the lockfile.
+minimumReleaseAge: 0
