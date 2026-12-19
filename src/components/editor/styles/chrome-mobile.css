@@ -1,0 +1,334 @@
+/* Bottom-left zoom + history cluster */
+.inko-editor-root .corner-controls {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  z-index: 45;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  border: 1px solid var(--ui-line);
+  border-radius: 14px;
+  background: var(--ui-surface);
+  box-shadow: var(--ui-shadow-sm);
+  backdrop-filter: blur(18px) saturate(1.2);
+  -webkit-backdrop-filter: blur(18px) saturate(1.2);
+}
+
+/* Left sidebar */
+.inko-editor-root .board-drawer {
+  left: 12px;
+  right: auto;
+  top: 12px;
+  bottom: 12px;
+  width: min(364px, calc(100vw - 24px));
+  padding: 14px 12px 12px;
+  border: 1px solid var(--ui-line);
+  border-radius: 24px;
+  background:
+    radial-gradient(340px 160px at 12% 0%, rgba(53, 199, 255, 0.14), transparent 72%),
+    var(--ui-surface-solid);
+  box-shadow: var(--ui-shadow-lg);
+  animation: inko-drawer-in-left 0.32s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes inko-drawer-in-left {
+  from {
+    opacity: 0;
+    transform: translateX(-26px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes inko-popover-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.inko-editor-root .drawer-board {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 4px 12px;
+  border-top: 1px solid var(--ui-line-soft);
+}
+
+.inko-editor-root .drawer-title {
+  width: 100%;
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--ui-line-soft);
+  border-radius: 12px;
+  background: var(--ui-mist);
+  color: var(--ui-text);
+  font-family: var(--ink-display);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  outline: none;
+  transition:
+    border-color 0.16s ease,
+    background 0.16s ease,
+    box-shadow 0.16s ease;
+}
+
+.inko-editor-root .drawer-title:hover {
+  border-color: rgba(18, 104, 255, 0.22);
+}
+
+.inko-editor-root .drawer-title:focus {
+  background: var(--ui-surface-solid);
+  border-color: rgba(18, 104, 255, 0.38);
+  box-shadow: 0 0 0 3px rgba(18, 104, 255, 0.12);
+}
+
+.inko-editor-root .drawer-save {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding-left: 2px;
+  color: var(--ui-muted);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.inko-editor-root .drawer-save__icon {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(23, 166, 115, 0.13);
+  color: #12805e;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.inko-editor-root.theme-dark .drawer-save__icon {
+  background: rgba(66, 201, 152, 0.16);
+  color: #7fe3b8;
+}
+
+.inko-editor-root .drawer-save.is-saving .drawer-save__icon {
+  background: rgba(18, 104, 255, 0.13);
+  color: var(--ui-primary);
+}
+
+.inko-editor-root .drawer-save.is-error {
+  color: #c0392b;
+}
+
+.inko-editor-root .drawer-save.is-error .drawer-save__icon {
+  background: rgba(224, 82, 82, 0.14);
+  color: #d64545;
+}
+
+.inko-editor-root.theme-dark .drawer-save.is-error {
+  color: #ff9d9d;
+}
+
+.inko-editor-root .drawer-export {
+  width: 100%;
+  height: 42px;
+  margin: 0 0 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: none;
+  border-radius: 13px;
+  background: var(--ui-gradient);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.005em;
+  box-shadow: var(--ui-shadow-primary);
+  transition:
+    transform 0.16s ease,
+    box-shadow 0.16s ease,
+    background 0.16s ease;
+}
+
+.inko-editor-root .drawer-export:hover {
+  transform: translateY(-1px);
+  background: var(--ui-gradient-hover);
+  box-shadow: var(--ui-shadow-primary-hover);
+}
+
+.inko-editor-root .drawer-export:active {
+  transform: translateY(0) scale(0.992);
+}
+
+/* Mobile / compact screens */
+@media (max-width: 900px) {
+  .inko-editor-root .canvas-menu-btn {
+    top: 10px;
+    left: 10px;
+    width: 40px;
+    height: 40px;
+  }
+
+  .inko-editor-root .canvas-top-right {
+    top: 10px;
+    right: 10px;
+    gap: 6px;
+  }
+
+  .inko-editor-root .mobile-history {
+    display: flex;
+  }
+
+  .inko-editor-root .floating-icon-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+  }
+
+  .inko-editor-root .floating-export {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .inko-editor-root .floating-export span {
+    display: none;
+  }
+
+  .inko-editor-root .corner-controls {
+    display: none;
+  }
+
+  .inko-editor-root .onboarding {
+    padding: 76px 12px 84px;
+  }
+
+  .inko-editor-root .onboarding__actions {
+    width: 100%;
+  }
+
+  .inko-editor-root .onboarding__row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 7px;
+  }
+
+  .inko-editor-root .tool-dock {
+    top: auto;
+    bottom: 10px;
+    left: 8px;
+    right: 8px;
+    transform: none;
+    width: auto;
+    max-width: none;
+    height: 50px;
+    padding: 5px 6px;
+    gap: 0;
+    overflow: visible;
+    border-radius: 18px;
+    justify-content: flex-start;
+  }
+
+  .inko-editor-root .tool-dock > .tool-btn,
+  .inko-editor-root .tool-dock > .style-anchor {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .inko-editor-root .tool-dock > .tool-split {
+    flex: 1.45 1 0;
+    min-width: 0;
+  }
+
+  .inko-editor-root .tool-dock .tool-btn {
+    width: auto;
+    height: 38px;
+  }
+
+  .inko-editor-root .tool-dock .tool-btn--main {
+    width: auto;
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .inko-editor-root .tool-dock .tool-caret {
+    width: 16px;
+    height: 38px;
+    flex: none;
+  }
+
+  .inko-editor-root .tool-dock__rule {
+    margin: 0 2px;
+    height: 20px;
+  }
+
+  .inko-editor-root .style-trigger {
+    width: 100%;
+    height: 38px;
+  }
+
+  .inko-editor-root .tool-flyout {
+    top: auto;
+    bottom: calc(100% + 14px);
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .inko-editor-root .tool-flyout::after {
+    top: 100%;
+    bottom: auto;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(45deg);
+    background: var(--ui-surface-solid);
+    border-right: 1px solid var(--ui-line);
+    border-bottom: 1px solid var(--ui-line);
+    border-left: none;
+    border-top: none;
+  }
+
+  .inko-editor-root .style-popover {
+    top: auto;
+    bottom: calc(100% + 14px);
+    right: -2px;
+    width: min(300px, calc(100vw - 24px));
+  }
+
+  .inko-editor-root .style-popover::before {
+    top: auto;
+    bottom: -5px;
+    right: 17px;
+    transform: rotate(45deg);
+    background: var(--ui-surface-solid);
+    border-left: none;
+    border-top: none;
+    border-right: 1px solid var(--ui-line);
+    border-bottom: 1px solid var(--ui-line);
+  }
+
+  .inko-editor-root .board-drawer {
+    left: 8px;
+    right: auto;
+    top: 8px;
+    bottom: 8px;
+    width: min(364px, calc(100vw - 16px));
+    border-radius: 22px;
+  }
+
+  .inko-editor-root .inko-toast {
+    top: 66px;
+    bottom: auto;
+  }
+}
+

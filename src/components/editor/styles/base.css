@@ -1,0 +1,417 @@
+/* ==================================================================
+   Inko editor shell — custom chrome around the canvas engine
+================================================================== */
+
+.inko-editor-root {
+  --ui-surface: rgba(255, 255, 255, 0.88);
+  --ui-surface-solid: #ffffff;
+  --ui-bg: #f7f9fd;
+  --ui-text: #0b1d3f;
+  --ui-text-soft: #21395f;
+  --ui-muted: #5d6f8d;
+  --ui-line: rgba(18, 104, 255, 0.14);
+  --ui-line-soft: rgba(30, 64, 130, 0.1);
+  --ui-mist: #eaf1fc;
+  --ui-mist-strong: #dfeaff;
+  --ui-hover: rgba(18, 104, 255, 0.08);
+  --ui-primary: #1268ff;
+  --ui-primary-deep: #0b55e0;
+  --ui-overlay: rgba(6, 17, 38, 0.36);
+  --ui-shadow-sm: 0 2px 6px rgba(15, 42, 95, 0.05), 0 8px 22px rgba(15, 42, 95, 0.06);
+  --ui-shadow-md: 0 12px 34px rgba(15, 42, 95, 0.1), 0 2px 6px rgba(15, 42, 95, 0.05);
+  --ui-shadow-lg: 0 32px 80px rgba(7, 22, 56, 0.22), 0 8px 24px rgba(7, 22, 56, 0.1);
+  --ui-gradient: linear-gradient(135deg, #1a7dff 0%, #0b5ce8 100%);
+  --ui-gradient-hover: linear-gradient(135deg, #2d8cff 0%, #0e64f2 100%);
+  --ui-shadow-primary: 0 10px 22px rgba(18, 104, 255, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  --ui-shadow-primary-hover: 0 14px 26px rgba(18, 104, 255, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--ui-bg);
+  color: var(--ui-text);
+  font-family: var(--ink-ui);
+}
+
+.inko-editor-root.theme-dark {
+  --ui-surface: rgba(14, 24, 44, 0.9);
+  --ui-surface-solid: #0f1a2f;
+  --ui-bg: #0b1220;
+  --ui-text: #eef4ff;
+  --ui-text-soft: #cfdff6;
+  --ui-muted: #93a8c9;
+  --ui-line: rgba(110, 162, 255, 0.18);
+  --ui-line-soft: rgba(140, 180, 255, 0.12);
+  --ui-mist: #172740;
+  --ui-mist-strong: #1d3254;
+  --ui-hover: rgba(110, 162, 255, 0.1);
+  --ui-primary: #5fb1ff;
+  --ui-primary-deep: #7bc0ff;
+  --ui-overlay: rgba(2, 6, 16, 0.62);
+  --ui-shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.24);
+  --ui-shadow-md: 0 16px 40px rgba(0, 0, 0, 0.36);
+  --ui-shadow-lg: 0 34px 90px rgba(0, 0, 0, 0.55);
+}
+
+.inko-editor-root .inko-wordmark {
+  color: var(--ui-text);
+}
+
+.inko-editor-root .inko-lockup__caption {
+  color: var(--ui-muted);
+}
+
+.inko-canvas-wrap {
+  position: absolute;
+  inset: 0;
+}
+
+.inko-file-input {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Hide the upstream chrome — Inko draws its own simpler controls. */
+.inko-editor-root .excalidraw .FixedSideContainer,
+.inko-editor-root .excalidraw .App-top-bar,
+.inko-editor-root .excalidraw .App-bottom-bar,
+.inko-editor-root .excalidraw .App-toolbar,
+.inko-editor-root .excalidraw .App-menu_top,
+.inko-editor-root .excalidraw .App-menu_bottom,
+.inko-editor-root .excalidraw .layer-ui__wrapper__top-right,
+.inko-editor-root .excalidraw .HintViewer,
+.inko-editor-root .excalidraw .Toast,
+.inko-editor-root .excalidraw .help-icon,
+.inko-editor-root .excalidraw .sidebar,
+.inko-editor-root .excalidraw .welcome-screen-center,
+.inko-editor-root .excalidraw .mobile-misc-tools-container,
+.inko-editor-root .excalidraw .selected-shape-actions {
+  display: none !important;
+}
+
+.excalidraw.excalidraw-modal-container {
+  display: none !important;
+}
+
+/* Brand colours for anything the engine still paints itself (selections, handles, links). */
+.inko-editor-root .excalidraw {
+  --ui-font: var(--ink-ui);
+  --color-primary: #1268ff;
+  --color-primary-darker: #0c54dc;
+  --color-primary-darkest: #0a43b4;
+  --color-primary-light: #e6f0ff;
+  --color-primary-light-darker: #d3e4ff;
+  --color-primary-hover: #0b5ceb;
+  --color-selection: #1268ff;
+  --color-surface-high: #edf3ff;
+  --color-surface-low: #f2f6fd;
+  --color-surface-mid: #f7f9fe;
+  --color-surface-lowest: #ffffff;
+  --color-on-surface: #0c2044;
+  --color-on-primary-container: #0e3577;
+  --color-brand-hover: #0b5ceb;
+  --color-brand-active: #0a4cc6;
+  --color-border-outline: #8c9ebe;
+  --color-border-outline-variant: #d9e3f2;
+  --color-surface-primary-container: #dbe9ff;
+  --island-bg-color: #ffffff;
+  --input-bg-color: #ffffff;
+  --input-border-color: #cad8ef;
+  --input-hover-bg-color: #f2f7ff;
+  --input-label-color: #314769;
+  --link-color: #1268ff;
+  --focus-highlight-color: #a6c8ff;
+  --color-gray-10: #f4f7fc;
+  --color-gray-20: #e8eef8;
+  --color-gray-30: #d5dfef;
+  --color-gray-40: #aebdd5;
+  --color-gray-50: #8798b4;
+  --color-gray-60: #677a99;
+  --color-gray-70: #4c6081;
+  --color-gray-80: #314769;
+  --color-gray-90: #1c3053;
+  --color-gray-100: #0c2044;
+}
+
+.inko-editor-root.theme-dark .excalidraw {
+  --color-primary: #5fb1ff;
+  --color-primary-darker: #7bc0ff;
+  --color-primary-darkest: #9bcfff;
+  --color-primary-light: #173866;
+  --color-primary-light-darker: #1c467d;
+  --color-primary-hover: #7bc0ff;
+  --color-selection: #2c8bff;
+  --color-surface-high: #1a2941;
+  --color-surface-low: #121d31;
+  --color-surface-mid: #0f1829;
+  --color-surface-lowest: #0c1423;
+  --color-on-surface: #e8f0fd;
+  --color-on-primary-container: #d8e9ff;
+  --color-brand-hover: #7bc0ff;
+  --color-brand-active: #9bcfff;
+  --color-border-outline: #7e93b3;
+  --color-border-outline-variant: #2a3b57;
+  --color-surface-primary-container: #153762;
+  --island-bg-color: #101a2d;
+  --input-bg-color: #0d172a;
+  --input-border-color: #273b5a;
+  --input-hover-bg-color: #15233c;
+  --input-label-color: #c8d7ef;
+  --link-color: #5fb1ff;
+  --focus-highlight-color: #1e5ca8;
+  --color-gray-10: #16243c;
+  --color-gray-20: #1e2f4b;
+  --color-gray-30: #2b3f60;
+  --color-gray-40: #41577c;
+  --color-gray-50: #647a9e;
+  --color-gray-60: #8397b7;
+  --color-gray-70: #a2b4cf;
+  --color-gray-80: #c3d1e6;
+  --color-gray-85: #d5e0f0;
+  --color-gray-90: #e3ebf8;
+  --color-gray-100: #f2f6fd;
+}
+
+/* ------------------------------------------------------------------
+   Top bar
+------------------------------------------------------------------- */
+.appbar {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  z-index: 45;
+  height: 58px;
+  padding: 0 10px 0 12px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  border-radius: 18px;
+  border: 1px solid var(--ui-line);
+  background: var(--ui-surface);
+  box-shadow: var(--ui-shadow-md);
+  backdrop-filter: blur(20px) saturate(1.3);
+  -webkit-backdrop-filter: blur(20px) saturate(1.3);
+}
+
+.appbar__left {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.appbar__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  transition: opacity 0.2s ease;
+}
+
+.appbar__brand:hover {
+  opacity: 0.82;
+}
+
+.appbar__brand svg:first-child {
+  filter: drop-shadow(0 3px 8px rgba(18, 104, 255, 0.26));
+}
+
+.appbar__brand .inko-wordmark {
+  font-size: 21px;
+}
+
+.appbar__rule {
+  width: 1px;
+  height: 20px;
+  background: var(--ui-line-soft);
+  flex: none;
+}
+
+.appbar__title {
+  flex: 1;
+  min-width: 0;
+  max-width: 270px;
+  height: 34px;
+  padding: 0 8px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--ui-text);
+  font-family: var(--ink-display);
+  font-size: 15.5px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-overflow: ellipsis;
+  outline: none;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.appbar__title:hover {
+  background: var(--ui-hover);
+}
+
+.appbar__title:focus {
+  background: var(--ui-mist);
+  border-color: var(--ui-line);
+}
+
+.appbar__status {
+  justify-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ui-muted);
+  white-space: nowrap;
+  user-select: none;
+}
+
+.appbar__status-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: rgba(23, 166, 115, 0.13);
+  color: #12805e;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.theme-dark .appbar__status-icon {
+  background: rgba(66, 201, 152, 0.16);
+  color: #7fe3b8;
+}
+
+.appbar__status-label {
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: -0.002em;
+  color: var(--ui-muted);
+}
+
+.appbar__status.is-saved .appbar__status-icon {
+  animation: inko-check-pop 0.32s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.appbar__status.is-saving .appbar__status-icon {
+  background: rgba(18, 104, 255, 0.13);
+  color: var(--ui-primary);
+}
+
+.appbar__status.is-saving .appbar__status-label {
+  color: var(--ui-text-soft);
+}
+
+.appbar__status.is-error {
+  color: #c0392b;
+}
+
+.appbar__status.is-error .appbar__status-icon {
+  background: rgba(224, 82, 82, 0.14);
+  color: #d64545;
+}
+
+.appbar__status.is-error .appbar__status-label {
+  color: #c0392b;
+}
+
+.theme-dark .appbar__status.is-error,
+.theme-dark .appbar__status.is-error .appbar__status-label {
+  color: #ff9d9d;
+}
+
+.theme-dark .appbar__status.is-error .appbar__status-icon {
+  background: rgba(224, 82, 82, 0.2);
+  color: #ff9d9d;
+}
+
+.appbar__actions {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+
+.icon-btn {
+  width: 36px;
+  height: 36px;
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
+  border-radius: 11px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ui-text-soft);
+  transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease,
+    transform 0.16s ease;
+}
+
+.icon-btn:hover {
+  background: var(--ui-hover);
+  color: var(--ui-text);
+}
+
+.icon-btn:active {
+  transform: scale(0.95);
+}
+
+.icon-btn:focus-visible,
+.tool-btn:focus-visible,
+.tool-caret:focus-visible,
+.btn-export:focus-visible,
+.swatch:focus-visible,
+.segment:focus-visible,
+.zoom-btn:focus-visible,
+.drawer-item:focus-visible,
+.paper-swatch:focus-visible,
+.theme-switch button:focus-visible,
+.onboarding button:focus-visible,
+.export-tile:focus-visible,
+.inko-button:focus-visible,
+.modal-close:focus-visible {
+  outline: 3px solid rgba(18, 104, 255, 0.36);
+  outline-offset: 2px;
+}
+
+.icon-btn--menu {
+  border-color: var(--ui-line);
+  background: var(--ui-surface-solid);
+}
+
+.btn-export {
+  height: 38px;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 14px;
+  border: none;
+  border-radius: 12px;
+  background: var(--ui-gradient);
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: -0.005em;
+  box-shadow: var(--ui-shadow-primary);
+  transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+}
+
+.btn-export:hover {
+  transform: translateY(-1px);
+  background: var(--ui-gradient-hover);
+  box-shadow: var(--ui-shadow-primary-hover);
+}
+

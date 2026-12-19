@@ -1,0 +1,412 @@
+/* ------------------------------------------------------------------
+   Responsive
+------------------------------------------------------------------- */
+@media (max-width: 1080px) {
+  .how-showcase {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hiw-stage {
+    order: 1;
+    width: 100%;
+  }
+
+  .hiw-steps {
+    order: 2;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .hiw-step {
+    gap: 10px;
+    padding: 16px 14px;
+  }
+
+  .hiw-step:hover,
+  .hiw-step.is-active {
+    transform: translateY(-3px);
+  }
+
+  .hiw-step__number {
+    width: 36px;
+    height: 36px;
+    border-radius: 11px;
+    font-size: 13px;
+  }
+
+  .hiw-step__topline {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+  }
+
+  .hiw-step__topline strong {
+    font-size: 16px;
+  }
+
+  .hiw-step__copy {
+    font-size: 12px;
+    line-height: 1.55;
+  }
+
+  .hiw-step__arrow {
+    display: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .how-v2 {
+    width: calc(100% - 28px);
+    padding: 36px 0 78px;
+  }
+
+  .how-v2__head {
+    padding: 0 4px;
+  }
+
+  .how-v2__title {
+    margin-top: 16px;
+    font-size: clamp(32px, 9.2vw, 46px);
+    line-height: 1.01;
+  }
+
+  .how-v2__lede {
+    margin-top: 15px;
+    font-size: 13.5px;
+    line-height: 1.6;
+  }
+
+  .how-showcase {
+    margin-top: 30px;
+    gap: 14px;
+  }
+
+  .hiw-stage {
+    padding: 9px 9px 8px;
+    border-radius: 24px;
+  }
+
+  .hiw-stage__bar {
+    height: 31px;
+    gap: 7px;
+    padding: 0 4px 7px;
+    font-size: 10px;
+  }
+
+  .hiw-stage__name {
+    display: none;
+  }
+
+  .hiw-dots {
+    margin-right: auto;
+  }
+
+  .hiw-stage__badge {
+    height: 22px;
+    margin-left: 0;
+    padding: 0 9px;
+    font-size: 9.5px;
+  }
+
+  .hiw-screen {
+    height: 338px;
+    min-height: 338px;
+    border-radius: 16px;
+  }
+
+  .hiw-scene {
+    padding: 15px;
+  }
+
+  .hiw-progress {
+    margin-top: 8px;
+  }
+
+  /* Scene 1 */
+  .s0-chip,
+  .s0-hint {
+    display: none;
+  }
+
+  .s0-card {
+    width: 88%;
+    padding: 18px 16px 17px;
+    border-radius: 19px;
+  }
+
+  .s0-card > div > svg {
+    width: 34px;
+    height: 34px;
+  }
+
+  .s0-badge {
+    margin-top: 8px;
+    font-size: 10px;
+  }
+
+  .s0-title {
+    margin-top: 8px;
+    font-size: 21px;
+  }
+
+  .s0-typing {
+    margin-top: 8px;
+    font-size: 11px;
+  }
+
+  .s0-buttons {
+    margin-top: 13px;
+    gap: 6px;
+    max-width: 228px;
+  }
+
+  .s0-btn {
+    height: 36px;
+    font-size: 10.5px;
+  }
+
+  /* Scene 2 */
+  .hiw-scene--make {
+    padding: 14px;
+  }
+
+  .s1-doc {
+    top: 4%;
+    left: 4%;
+    height: 25px;
+    padding: 0 8px;
+    font-size: 9.5px;
+  }
+
+  .s1-node {
+    padding: 9px 9px 10px;
+    border-width: 1.8px;
+    border-radius: 13px;
+  }
+
+  .s1-node small {
+    margin-bottom: 3px;
+    font-size: 7.5px;
+    letter-spacing: 0.04em;
+  }
+
+  .s1-node strong {
+    font-size: 13px;
+  }
+
+  .s1-node--blue {
+    top: 18%;
+    left: 4%;
+    width: 44%;
+  }
+
+  .s1-node--violet {
+    top: 14%;
+    right: 4%;
+    width: 41%;
+  }
+
+  .s1-node--green {
+    right: 5%;
+    bottom: 23%;
+    width: 37%;
+  }
+
+  .s1-arrow {
+    top: 25%;
+    left: 44%;
+    width: 15%;
+  }
+
+  .s1-sticky {
+    bottom: 25%;
+    left: 5%;
+    width: 33%;
+    padding: 10px 10px 11px;
+  }
+
+  .s1-sticky strong {
+    font-size: 12.5px;
+  }
+
+  .s1-sticky small {
+    font-size: 8.5px;
+  }
+
+  .s1-style {
+    display: none;
+  }
+
+  .s1-cursor {
+    top: 45%;
+    left: 45%;
+  }
+
+  .s1-dock {
+    bottom: 8px;
+    padding: 4px;
+    border-radius: 12px;
+  }
+
+  .s1-dock span {
+    padding: 5px 6px;
+    font-size: 9px;
+    gap: 3px;
+  }
+
+  /* Scene 3 */
+  .hiw-scene--keep {
+    padding: 12px;
+  }
+
+  .s2-chip {
+    display: none;
+  }
+
+  .s2-board {
+    top: 11%;
+    left: 3%;
+    width: 46%;
+    padding: 7px;
+    border-radius: 13px;
+    transform: rotate(-1.5deg);
+  }
+
+  .s2-board__bar {
+    gap: 5px;
+    padding-bottom: 6px;
+  }
+
+  .s2-board__bar small {
+    font-size: 8.5px;
+  }
+
+  .s2-saved {
+    display: none;
+  }
+
+  .s2-board__canvas {
+    height: 148px;
+    gap: 6px;
+    padding: 11px 7px;
+  }
+
+  .s2-mini {
+    padding: 5px 7px;
+    font-size: 9.5px;
+  }
+
+  .s2-export {
+    top: 15%;
+    right: 3%;
+    width: 52%;
+    padding: 10px 8px 8px;
+    border-radius: 14px;
+  }
+
+  .s2-export__head {
+    padding-bottom: 6px;
+  }
+
+  .s2-export__head strong {
+    font-size: 11.5px;
+  }
+
+  .s2-export__head small {
+    font-size: 8.5px;
+  }
+
+  .s2-row {
+    gap: 6px;
+    padding: 6px;
+    border-radius: 9px;
+  }
+
+  .s2-row__icon {
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
+  }
+
+  .s2-row__text strong {
+    font-size: 9.5px;
+  }
+
+  .s2-row__text small {
+    display: none;
+  }
+
+  .s2-toast {
+    bottom: 10px;
+    height: 32px;
+    padding: 0 11px;
+    font-size: 9.5px;
+    border-radius: 10px;
+  }
+
+  /* Tabs stacked below the stage */
+  .hiw-steps {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .hiw-step {
+    flex-direction: row;
+    align-items: flex-start;
+    padding: 14px 13px;
+    border-radius: 18px;
+    gap: 11px;
+  }
+
+  .hiw-step:hover,
+  .hiw-step.is-active {
+    transform: none;
+  }
+
+  .hiw-step__number {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    font-size: 12px;
+  }
+
+  .hiw-step__topline {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+  }
+
+  .hiw-step__topline strong {
+    font-size: 16px;
+  }
+
+  .hiw-step__tag {
+    display: none;
+  }
+
+  .hiw-step__copy {
+    font-size: 12.5px;
+    line-height: 1.55;
+  }
+}
+
+@media (max-width: 360px) {
+  .hiw-screen {
+    height: 316px;
+    min-height: 316px;
+  }
+
+  .s2-board__canvas {
+    height: 132px;
+  }
+
+  .s1-dock span:last-child {
+    display: none;
+  }
+}

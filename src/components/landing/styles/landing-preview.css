@@ -1,0 +1,333 @@
+/* ------------------------------------------------------------------
+   Hero canvas preview (HTML/CSS, not a screenshot)
+------------------------------------------------------------------- */
+.hero__stage {
+  position: relative;
+  perspective: 1400px;
+  padding: 20px 10px 34px;
+}
+
+.preview {
+  position: relative;
+  width: 100%;
+  max-width: 558px;
+  margin-left: auto;
+}
+
+.preview__halo {
+  position: absolute;
+  inset: 6% 2% 0 6%;
+  z-index: 0;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    rgba(40, 150, 255, 0.5),
+    rgba(106, 92, 255, 0.2) 56%,
+    transparent 78%
+  );
+  filter: blur(34px);
+  pointer-events: none;
+}
+
+.preview__board {
+  position: relative;
+  z-index: 1;
+  padding: 13px;
+  border-radius: 26px;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  background: #fbfcff;
+  color: var(--ink-navy);
+  box-shadow:
+    0 60px 110px rgba(0, 6, 26, 0.62),
+    0 16px 36px rgba(0, 6, 26, 0.38),
+    inset 0 1px 0 #ffffff;
+  transform: rotate(1.3deg);
+  will-change: transform;
+}
+
+.preview__topbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 6px 12px;
+}
+
+.preview__dots {
+  display: flex;
+  gap: 5px;
+}
+
+.preview__dots span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #d4def0;
+}
+
+.preview__dots span:first-child {
+  background: #7fb7ff;
+}
+
+.preview__doc {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #53698d;
+  letter-spacing: 0.005em;
+}
+
+.preview__avatars {
+  margin-left: auto;
+  display: flex;
+}
+
+.preview__avatars span {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid #fbfcff;
+  background: #1268ff;
+  color: #ffffff;
+  font-size: 9.5px;
+  font-weight: 800;
+  margin-left: -6px;
+}
+
+.preview__avatars span:first-child {
+  background: #ff8a5b;
+  margin-left: 0;
+}
+
+.preview__canvas {
+  position: relative;
+  height: 392px;
+  border-radius: 18px;
+  border: 1px solid rgba(18, 104, 255, 0.08);
+  background-color: #f5f8fe;
+  background-image: radial-gradient(rgba(18, 104, 255, 0.18) 1.1px, transparent 1.3px);
+  background-size: 20px 20px;
+  overflow: hidden;
+}
+
+.pv-node {
+  position: absolute;
+  padding: 13px 15px 15px;
+  border-radius: 17px;
+  border: 2px solid;
+  font-family: var(--ink-display);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.14;
+  letter-spacing: -0.025em;
+  box-shadow: 0 10px 22px rgba(15, 45, 110, 0.09);
+}
+
+.pv-node__tag {
+  display: block;
+  margin-bottom: 5px;
+  font-family: var(--ink-ui);
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0.66;
+}
+
+.pv-node--blue {
+  top: 28px;
+  left: 4%;
+  width: 40%;
+  background: #e7f1ff;
+  border-color: #1d6bff;
+  color: #0c2d6e;
+  transform: rotate(-2deg);
+}
+
+.pv-node--cyan {
+  top: 96px;
+  right: 3%;
+  width: 41%;
+  background: #e7faff;
+  border-color: #0b9ad8;
+  color: #083c5c;
+  transform: rotate(1.8deg);
+}
+
+.pv-node--green {
+  right: 34px;
+  bottom: 44px;
+  width: 41%;
+  background: #e9fbf4;
+  border-color: #0d9b76;
+  color: #074a3c;
+  transform: rotate(-1.5deg);
+}
+
+.pv-arrow {
+  position: absolute;
+  height: auto;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.pv-arrow--one {
+  top: 87px;
+  left: 43%;
+  width: 15%;
+  aspect-ratio: 80 / 58;
+}
+
+.pv-arrow--two {
+  bottom: 104px;
+  left: 43%;
+  width: 92px;
+  aspect-ratio: 120 / 44;
+}
+
+.pv-sticky {
+  position: absolute;
+  left: 22px;
+  bottom: 36px;
+  width: 154px;
+  padding: 14px 15px 16px;
+  border-radius: 6px 6px 14px 6px;
+  background: linear-gradient(160deg, #fff6d6 0%, #ffecb3 100%);
+  border: 1px solid rgba(203, 155, 44, 0.35);
+  box-shadow: 0 16px 26px rgba(110, 75, 10, 0.16);
+  color: #674c13;
+  font-family: var(--ink-display);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  transform: rotate(-5deg);
+  will-change: transform;
+}
+
+.pv-sticky small {
+  display: block;
+  margin-top: 4px;
+  font-family: var(--ink-ui);
+  font-size: 10.5px;
+  font-weight: 600;
+  opacity: 0.7;
+}
+
+.pv-cursor {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 25px;
+  padding: 0 9px 0 6px;
+  border-radius: 9px 10px 10px 10px;
+  color: #ffffff;
+  font-size: 10.5px;
+  font-weight: 800;
+  box-shadow: 0 8px 18px rgba(6, 26, 74, 0.22);
+  will-change: transform;
+}
+
+.pv-cursor svg {
+  fill: currentColor;
+}
+
+.pv-cursor--one {
+  top: 48%;
+  left: 34%;
+  background: #ff7d4d;
+}
+
+.pv-cursor--two {
+  right: 28%;
+  bottom: 34%;
+  background: #1268ff;
+}
+
+.preview__dock {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 11px;
+  padding: 7px 8px;
+  border-radius: 15px;
+  border: 1px solid rgba(18, 104, 255, 0.1);
+  background: #ffffff;
+  box-shadow: 0 6px 18px rgba(15, 42, 95, 0.07);
+  font-size: 11px;
+  font-weight: 700;
+  color: #53698d;
+}
+
+.preview__dock > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 9px;
+  border-radius: 9px;
+}
+
+.preview__dock > span.is-active {
+  background: #e8f1ff;
+  color: #0b5ae6;
+}
+
+.preview__dock .preview__swatches {
+  margin-left: auto;
+  gap: 5px;
+  padding-right: 4px;
+}
+
+.preview__swatches i {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #0b1d3f;
+}
+
+.preview__swatches i:nth-child(2) {
+  background: #1268ff;
+}
+
+.preview__swatches i:nth-child(3) {
+  background: #35c7ff;
+}
+
+.preview__swatches i:nth-child(4) {
+  background: #ffb648;
+}
+
+.preview__chip {
+  position: absolute;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 38px;
+  padding: 0 13px;
+  border-radius: 12px;
+  border: 1px solid rgba(173, 207, 255, 0.22);
+  background: rgba(12, 28, 58, 0.78);
+  color: #d3e6ff;
+  font-size: 11.5px;
+  font-weight: 700;
+  box-shadow: 0 14px 30px rgba(0, 5, 20, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(16px);
+  will-change: transform;
+}
+
+.preview__chip svg {
+  color: #67d5ff;
+}
+
+.preview__chip--offline {
+  top: 43%;
+  left: -34px;
+}
+
+.preview__chip--export {
+  top: 43%;
+  right: -32px;
+}
+

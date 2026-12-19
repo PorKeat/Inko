@@ -1,0 +1,452 @@
+/* ==================================================================
+   How it works — interactive three-step showcase
+================================================================== */
+.how-v2 {
+  position: relative;
+  width: min(1240px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: 64px 0 112px;
+  isolation: isolate;
+}
+
+.how-v2__aura {
+  position: absolute;
+  top: 24%;
+  left: 50%;
+  z-index: -1;
+  width: min(1000px, 90vw);
+  height: 560px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background:
+    radial-gradient(closest-side, rgba(32, 118, 255, 0.25), rgba(106, 92, 255, 0.12) 55%, transparent 78%),
+    radial-gradient(closest-side at 70% 40%, rgba(52, 201, 255, 0.2), transparent 72%);
+  filter: blur(58px);
+  pointer-events: none;
+}
+
+.how-v2__grid {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(rgba(136, 175, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(136, 175, 255, 0.055) 1px, transparent 1px);
+  background-size: 64px 64px;
+  -webkit-mask-image: radial-gradient(ellipse 68% 60% at 50% 46%, #000 10%, transparent 76%);
+  mask-image: radial-gradient(ellipse 68% 60% at 50% 46%, #000 10%, transparent 76%);
+  pointer-events: none;
+}
+
+.how-v2__head {
+  max-width: 800px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.how-v2__title {
+  display: block !important;
+  margin: 20px auto 0;
+  font-family: var(--ink-display);
+  font-size: clamp(38px, 5.1vw, 66px);
+  font-weight: 600;
+  line-height: 0.99;
+  letter-spacing: -0.052em;
+  color: #f5faff;
+}
+
+.how-v2__lede {
+  max-width: 570px;
+  margin: 20px auto 0;
+  font-size: 15.5px;
+  font-weight: 500;
+  line-height: 1.66;
+  color: #93aacb;
+}
+
+.how-showcase {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(310px, 0.8fr) minmax(0, 1.2fr);
+  align-items: stretch;
+  gap: 22px;
+  margin-top: 52px;
+}
+
+/* ------------------------------------------------------------------
+   Step tabs
+------------------------------------------------------------------- */
+.hiw-steps {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+}
+
+.hiw-step {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  padding: 19px 17px;
+  overflow: hidden;
+  text-align: left;
+  color: #d9e7ff;
+  border: 1px solid rgba(133, 175, 255, 0.12);
+  border-radius: 22px;
+  background: rgba(12, 25, 50, 0.52);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+  opacity: 0.68;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition:
+    transform 0.38s cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 0.3s ease,
+    border-color 0.3s ease,
+    background 0.38s ease,
+    box-shadow 0.38s ease;
+}
+
+.hiw-step::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(
+    135deg,
+    rgba(116, 224, 255, 0.95),
+    rgba(56, 145, 255, 0.55) 44%,
+    rgba(143, 126, 255, 0.8)
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.hiw-step::after {
+  content: "";
+  position: absolute;
+  top: -55%;
+  right: -22%;
+  z-index: 0;
+  width: 68%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(58, 160, 255, 0.34), transparent 74%);
+  opacity: 0;
+  transition: opacity 0.42s ease;
+  pointer-events: none;
+}
+
+.hiw-step:hover {
+  opacity: 0.9;
+  border-color: rgba(133, 185, 255, 0.26);
+  transform: translateX(3px);
+}
+
+.hiw-step.is-active {
+  opacity: 1;
+  border-color: transparent;
+  transform: translateX(4px);
+  background:
+    linear-gradient(148deg, rgba(25, 79, 175, 0.52) 0%, rgba(12, 31, 68, 0.86) 56%, rgba(8, 19, 42, 0.94) 100%);
+  box-shadow:
+    0 26px 52px rgba(0, 8, 34, 0.44),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.hiw-step.is-active::before,
+.hiw-step.is-active::after {
+  opacity: 1;
+}
+
+.hiw-step:focus-visible {
+  outline: 3px solid rgba(102, 190, 255, 0.62);
+  outline-offset: 3px;
+}
+
+.hiw-step__number {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(130, 175, 255, 0.18);
+  border-radius: 14px;
+  background: rgba(17, 37, 73, 0.86);
+  color: #9fc1ec;
+  font-family: var(--ink-display);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  transition:
+    background 0.32s ease,
+    color 0.32s ease,
+    box-shadow 0.32s ease,
+    border-color 0.32s ease;
+}
+
+.hiw-step.is-active .hiw-step__number {
+  color: #ffffff;
+  border-color: transparent;
+  background: linear-gradient(140deg, #3a9eff 0%, #0f5dea 100%);
+  box-shadow:
+    0 10px 22px rgba(18, 104, 255, 0.44),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.hiw-step__content {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.hiw-step__topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 5px 9px;
+}
+
+.hiw-step__topline strong {
+  font-family: var(--ink-display);
+  font-size: clamp(18px, 1.55vw, 21px);
+  font-weight: 600;
+  line-height: 1.14;
+  letter-spacing: -0.032em;
+  color: #f1f8ff;
+  transition: color 0.3s ease;
+}
+
+.hiw-step__tag {
+  display: inline-flex;
+  align-items: center;
+  height: 21px;
+  padding: 0 8px;
+  border: 1px solid rgba(100, 170, 255, 0.2);
+  border-radius: 999px;
+  background: rgba(39, 106, 220, 0.18);
+  color: #8fc4ff;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  opacity: 0.72;
+  transition: opacity 0.3s ease, color 0.3s ease;
+}
+
+.hiw-step.is-active .hiw-step__tag {
+  opacity: 1;
+  color: #c9e9ff;
+  background: rgba(52, 132, 255, 0.26);
+  border-color: rgba(118, 188, 255, 0.3);
+}
+
+.hiw-step__copy {
+  display: block;
+  max-width: 380px;
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.62;
+  color: #8fa6c9;
+  transition: color 0.3s ease;
+}
+
+.hiw-step.is-active .hiw-step__copy {
+  color: #b7cbe9;
+}
+
+.hiw-step__arrow {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  margin-top: 2px;
+  border: 1px solid rgba(130, 180, 255, 0.24);
+  border-radius: 50%;
+  background: rgba(38, 110, 255, 0.2);
+  color: #a8d8ff;
+  opacity: 0;
+  transform: translate(-4px, 4px) scale(0.9);
+  transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.hiw-step.is-active .hiw-step__arrow {
+  opacity: 1;
+  transform: translate(0, 0) scale(1);
+}
+
+/* ------------------------------------------------------------------
+   Stage / browser frame
+------------------------------------------------------------------- */
+.hiw-stage {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 12px 12px 10px;
+  border: 1px solid rgba(140, 180, 255, 0.18);
+  border-radius: 28px;
+  background: linear-gradient(
+    155deg,
+    rgba(16, 34, 68, 0.92) 0%,
+    rgba(7, 17, 37, 0.95) 58%,
+    rgba(6, 14, 31, 0.97) 100%
+  );
+  box-shadow:
+    0 44px 90px rgba(0, 4, 20, 0.58),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.hiw-stage::before {
+  content: "";
+  position: absolute;
+  inset: 9% -5% -9% -5%;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    rgba(36, 128, 255, 0.42),
+    rgba(98, 86, 255, 0.16) 56%,
+    transparent 78%
+  );
+  filter: blur(48px);
+  pointer-events: none;
+}
+
+.hiw-stage__bar {
+  height: 35px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 6px 8px;
+  color: #8ea7cb;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.hiw-dots {
+  display: inline-flex;
+  gap: 5px;
+}
+
+.hiw-dots i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(140, 175, 255, 0.25);
+}
+
+.hiw-dots i:first-child {
+  background: #69c9ff;
+}
+
+.hiw-stage__name {
+  letter-spacing: 0.01em;
+}
+
+.hiw-stage__badge {
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  margin-left: auto;
+  padding: 0 10px;
+  border: 1px solid rgba(106, 170, 255, 0.22);
+  border-radius: 999px;
+  background: rgba(37, 103, 222, 0.22);
+  color: #b8ddff;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.hiw-screen {
+  position: relative;
+  flex: 1;
+  height: 420px;
+  min-height: 420px;
+  overflow: hidden;
+  border-radius: 19px;
+  isolation: isolate;
+  background-color: #f7f9fd;
+  background-image: radial-gradient(rgba(18, 104, 255, 0.18) 1.1px, transparent 1.3px);
+  background-size: 22px 22px;
+  color: #0b1d3f;
+  box-shadow: inset 0 2px 12px rgba(15, 42, 95, 0.08);
+}
+
+.hiw-screen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(420px 240px at 88% 0%, rgba(80, 170, 255, 0.2), transparent 70%),
+    radial-gradient(360px 260px at 0% 100%, rgba(120, 100, 255, 0.13), transparent 72%);
+}
+
+.hiw-scene {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  padding: 24px;
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px) scale(0.985);
+  transition:
+    opacity 0.45s ease,
+    transform 0.55s cubic-bezier(0.2, 0.85, 0.2, 1),
+    visibility 0.45s;
+  pointer-events: none;
+}
+
+.hiw-scene.is-active {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+}
+
+.hiw-progress {
+  height: 3px;
+  margin: 9px 5px 1px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(130, 170, 255, 0.14);
+}
+
+.hiw-progress__fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #3b95ff 0%, #5cd8ff 55%, #9e8cff 100%);
+  box-shadow: 0 0 12px rgba(90, 205, 255, 0.65);
+  transform: scaleX(0);
+  transform-origin: left center;
+  will-change: transform;
+}
+

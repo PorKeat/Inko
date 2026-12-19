@@ -1,0 +1,458 @@
+/* ------------------------------------------------------------------
+   Scene 1 — blank canvas
+------------------------------------------------------------------- */
+.hiw-scene--blank {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  /* Reserve room for the floating chips (top) and hint (bottom) so the
+     onboarding card can never collide with them or clip at the frame edge. */
+  padding: 58px 20px 48px;
+}
+
+.s0-card {
+  position: relative;
+  z-index: 2;
+  width: min(340px, 82%);
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 18px 22px 16px;
+  text-align: center;
+  border: 1px solid rgba(18, 104, 255, 0.12);
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 24px 48px rgba(15, 45, 110, 0.16),
+    0 4px 12px rgba(15, 45, 110, 0.06),
+    inset 0 1px 0 #ffffff;
+  backdrop-filter: blur(10px);
+  will-change: transform;
+}
+
+.s0-card > div > svg {
+  filter: drop-shadow(0 8px 14px rgba(18, 104, 255, 0.28));
+}
+
+.s0-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 9px;
+  padding: 5px 10px;
+  border: 1px solid rgba(18, 104, 255, 0.14);
+  border-radius: 999px;
+  background: #eaf2ff;
+  color: #0b5ceb;
+  font-size: 10.5px;
+  font-weight: 700;
+}
+
+.s0-title {
+  margin-top: 9px;
+  font-family: var(--ink-display);
+  font-size: clamp(21px, 2.25vw, 27px);
+  font-weight: 600;
+  line-height: 1.06;
+  letter-spacing: -0.042em;
+  color: #0b1d3f;
+}
+
+.s0-title em {
+  font-style: normal;
+  color: #1268ff;
+}
+
+.s0-typing {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-top: 9px;
+  color: #697c99;
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+.s0-caret {
+  display: inline-block;
+  width: 1.5px;
+  height: 14px;
+  margin-left: 2px;
+  border-radius: 1px;
+  background: #1268ff;
+}
+
+.s0-buttons {
+  width: 100%;
+  max-width: 252px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 14px;
+}
+
+.s0-btn {
+  height: 37px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 12px;
+  border: 1px solid rgba(18, 104, 255, 0.13);
+  border-radius: 12px;
+  background: #ffffff;
+  color: #18355f;
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 3px 10px rgba(15, 45, 110, 0.06);
+}
+
+.s0-btn--primary {
+  border-color: transparent;
+  background: linear-gradient(135deg, #1a7dff 0%, #0b5be8 100%);
+  color: #ffffff;
+  box-shadow: 0 10px 20px rgba(18, 104, 255, 0.28);
+}
+
+.s0-chip {
+  position: absolute;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 11px;
+  border: 1px solid rgba(18, 104, 255, 0.12);
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.93);
+  color: #3b5478;
+  font-size: 10.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 10px 24px rgba(15, 45, 110, 0.12);
+  backdrop-filter: blur(8px);
+  will-change: transform;
+}
+
+.s0-chip svg {
+  color: #1268ff;
+}
+
+.s0-chip--a {
+  top: 4%;
+  left: 4%;
+}
+
+.s0-chip--b {
+  top: 4%;
+  right: 4%;
+}
+
+.s0-hint {
+  position: absolute;
+  bottom: 5%;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  width: fit-content;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 auto;
+  padding: 0 11px;
+  border: 1px solid rgba(18, 104, 255, 0.1);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.86);
+  color: #526b90;
+  font-size: 10.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 8px 20px rgba(15, 45, 110, 0.08);
+  will-change: transform;
+}
+
+.s0-hint svg {
+  color: #1268ff;
+}
+
+/* ------------------------------------------------------------------
+   Scene 2 — making a mark
+------------------------------------------------------------------- */
+.hiw-scene--make {
+  padding: 20px 22px;
+}
+
+.s1-doc {
+  position: absolute;
+  top: 5%;
+  left: 4%;
+  z-index: 3;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 10px;
+  border: 1px solid rgba(18, 104, 255, 0.1);
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.87);
+  color: #526b90;
+  font-size: 10.5px;
+  font-weight: 700;
+  box-shadow: 0 6px 16px rgba(15, 45, 110, 0.07);
+}
+
+.s1-node {
+  position: absolute;
+  z-index: 2;
+  padding: 11px 13px 12px;
+  border: 2px solid;
+  border-radius: 16px;
+  box-shadow: 0 14px 26px rgba(15, 45, 110, 0.11);
+}
+
+.s1-node small {
+  display: block;
+  margin-bottom: 4px;
+  font-family: var(--ink-ui);
+  font-size: 8.5px;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  opacity: 0.62;
+}
+
+.s1-node strong {
+  display: block;
+  font-family: var(--ink-display);
+  font-size: clamp(15px, 1.55vw, 17px);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.028em;
+}
+
+.s1-node--blue {
+  top: 18%;
+  left: 4%;
+  width: 36%;
+  background: #e7f1ff;
+  border-color: #1d6bff;
+  color: #0b2d6e;
+  transform: rotate(-1.6deg);
+}
+
+.s1-node--violet {
+  top: 14%;
+  right: 4%;
+  width: 35%;
+  background: #eef0ff;
+  border-color: #5a6cf5;
+  color: #262d7d;
+  transform: rotate(1.6deg);
+}
+
+.s1-node--green {
+  right: 5%;
+  bottom: 19%;
+  width: 31%;
+  background: #e9fbf4;
+  border-color: #0d9b76;
+  color: #074a3c;
+  transform: rotate(-1.2deg);
+}
+
+.s1-selection {
+  position: absolute;
+  inset: -6px;
+  pointer-events: none;
+}
+
+.s1-selection i {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border: 1.8px solid #1268ff;
+  border-radius: 2px;
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(10, 45, 120, 0.2);
+}
+
+.s1-selection i:nth-child(1) {
+  top: -4px;
+  left: -4px;
+}
+
+.s1-selection i:nth-child(2) {
+  top: -4px;
+  right: -4px;
+}
+
+.s1-selection i:nth-child(3) {
+  bottom: -4px;
+  left: -4px;
+}
+
+.s1-selection i:nth-child(4) {
+  right: -4px;
+  bottom: -4px;
+}
+
+.s1-arrow {
+  position: absolute;
+  top: 22%;
+  left: 37%;
+  z-index: 1;
+  width: 20%;
+  overflow: visible;
+  color: #1268ff;
+  transform: rotate(7deg);
+}
+
+.s1-path {
+  stroke-dasharray: 150;
+  stroke-dashoffset: 0;
+}
+
+.s1-sticky {
+  position: absolute;
+  bottom: 22%;
+  left: 5%;
+  z-index: 2;
+  width: 27%;
+  padding: 12px 13px 13px;
+  border: 1px solid rgba(203, 155, 44, 0.35);
+  border-radius: 6px 6px 13px 6px;
+  background: linear-gradient(160deg, #fff6d6 0%, #ffecb3 100%);
+  color: #674c13;
+  box-shadow: 0 14px 24px rgba(110, 75, 10, 0.16);
+  transform: rotate(-4deg);
+  will-change: transform;
+}
+
+.s1-sticky strong {
+  display: block;
+  font-family: var(--ink-display);
+  font-size: clamp(14px, 1.35vw, 15.5px);
+  font-weight: 600;
+  line-height: 1.14;
+  letter-spacing: -0.025em;
+}
+
+.s1-sticky small {
+  display: block;
+  margin-top: 3px;
+  font-size: 9.5px;
+  font-weight: 600;
+  opacity: 0.7;
+}
+
+.s1-style {
+  position: absolute;
+  top: 46%;
+  right: 8%;
+  z-index: 4;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0 8px 0 10px;
+  border: 1px solid rgba(18, 104, 255, 0.14);
+  border-radius: 11px;
+  background: #ffffff;
+  box-shadow: 0 12px 24px rgba(15, 45, 110, 0.14);
+}
+
+.s1-style span {
+  margin-right: 2px;
+  color: #0c2044;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.s1-style i {
+  display: block;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+}
+
+.s1-style .is-coral {
+  background: #ef4444;
+  box-shadow: 0 0 0 2px #ffffff, 0 0 0 3.5px #ef4444;
+}
+
+.s1-style .is-blue {
+  background: #1268ff;
+}
+
+.s1-style .is-amber {
+  background: #f59e0b;
+}
+
+.s1-style .is-violet {
+  background: #8b5cf6;
+}
+
+.s1-style svg {
+  margin-left: 2px;
+  color: #ef4444;
+}
+
+.s1-cursor {
+  position: absolute;
+  top: 56%;
+  left: 43%;
+  z-index: 5;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 8px 0 5px;
+  border-radius: 9px 10px 10px 10px;
+  background: #ff7d4d;
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 800;
+  box-shadow: 0 8px 18px rgba(6, 26, 74, 0.22);
+}
+
+.s1-cursor svg {
+  fill: currentColor;
+}
+
+.s1-dock {
+  position: absolute;
+  left: 50%;
+  bottom: 11px;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 5px;
+  border: 1px solid rgba(18, 104, 255, 0.1);
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 8px 20px rgba(15, 42, 95, 0.09);
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.s1-dock span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 8px;
+  border-radius: 9px;
+  color: #5a7094;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.s1-dock span.is-active {
+  background: #e8f1ff;
+  color: #0b5ae6;
+}
+

@@ -1,0 +1,280 @@
+/* ------------------------------------------------------------------
+   Responsive
+------------------------------------------------------------------- */
+@media (max-width: 1180px) {
+  .appbar__brand .inko-wordmark,
+  .appbar__brand .appbar__rule {
+    display: none;
+  }
+
+  .appbar__left {
+    gap: 6px;
+  }
+
+  .stylebar {
+    gap: 8px;
+    padding: 9px 10px;
+  }
+
+  .zoom-cluster {
+    bottom: 78px;
+  }
+}
+
+@media (max-width: 900px) {
+  .tool-dock {
+    left: 8px;
+    right: 8px;
+    bottom: 10px;
+    transform: none;
+    max-width: none;
+    overflow-x: auto;
+    scrollbar-width: none;
+    justify-content: flex-start;
+    gap: 0;
+    padding: 5px 4px;
+  }
+
+  .tool-btn {
+    width: 39px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .tool-btn__label {
+    display: none;
+  }
+
+  .tool-btn--main {
+    width: 39px;
+    padding-right: 0;
+  }
+
+  .tool-caret {
+    width: 18px;
+  }
+
+  .tool-dock__rule {
+    margin: 0 2px;
+  }
+
+  .tool-dock::-webkit-scrollbar {
+    display: none;
+  }
+
+  .zoom-cluster {
+    display: none;
+  }
+
+  .stylebar {
+    top: 76px;
+    max-width: calc(100vw - 16px);
+  }
+
+  .appbar {
+    top: 8px;
+    left: 8px;
+    right: 8px;
+    height: 56px;
+    padding: 0 8px;
+    gap: 6px;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .appbar__status {
+    display: none;
+  }
+
+  .appbar__title {
+    font-size: 14px;
+    padding: 0 6px;
+  }
+
+  .appbar__actions {
+    gap: 2px;
+  }
+
+  .appbar__actions .icon-btn {
+    width: 33px;
+    height: 33px;
+  }
+
+  .btn-export {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .btn-export span {
+    display: none;
+  }
+
+  .onboarding {
+    padding: 78px 12px 84px;
+  }
+
+  .toast,
+  .inko-toast {
+    bottom: 78px;
+  }
+}
+
+@media (max-width: 640px) {
+  .tool-dock {
+    padding: 5px;
+    gap: 1px;
+  }
+
+  .tool-dock__rule {
+    margin: 4px;
+  }
+
+  .stylebar {
+    top: 72px;
+    height: 44px;
+    justify-content: flex-start;
+  }
+
+  .stylebar__label {
+    display: none;
+  }
+
+  .onboarding__card {
+    padding: 28px 18px 22px;
+    border-radius: 24px;
+  }
+
+  .onboarding__mark svg {
+    width: 54px;
+    height: 54px;
+  }
+
+  .onboarding__title {
+    font-size: clamp(26px, 7.8vw, 34px);
+  }
+
+  .onboarding__copy {
+    font-size: 13px;
+  }
+
+  .onboarding__actions {
+    width: 100%;
+    margin-top: 20px;
+    gap: 8px;
+  }
+
+  .onboarding__primary {
+    height: 48px;
+    border-radius: 13px;
+    font-size: 13px;
+  }
+
+  .onboarding__secondary {
+    height: 44px;
+    padding: 0 10px;
+    gap: 6px;
+    border-radius: 13px;
+    font-size: 12.5px;
+  }
+
+  .onboarding__tips {
+    gap: 7px 14px;
+    margin-top: 18px;
+    padding-top: 14px;
+    font-size: 11px;
+  }
+
+  .board-drawer {
+    top: 8px;
+    right: 8px;
+    bottom: 8px;
+    width: min(382px, calc(100vw - 16px));
+    border-radius: 22px;
+  }
+
+  .inko-overlay--modal {
+    padding: 10px;
+  }
+
+  .inko-modal {
+    padding: 22px 18px 20px;
+    border-radius: 22px;
+  }
+
+  .export-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .export-tile {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr);
+    column-gap: 12px;
+    align-items: center;
+    padding: 13px 14px;
+  }
+
+  .export-tile__icon {
+    grid-row: 1 / span 3;
+    margin-bottom: 0;
+  }
+
+  .export-tile small {
+    margin-top: 2px;
+  }
+
+  .export-tile__cta {
+    margin-top: 6px;
+  }
+
+  .shortcut-grid kbd {
+    min-width: 108px;
+    font-size: 9.5px;
+  }
+
+  .shortcut-grid > div {
+    font-size: 11.5px;
+    gap: 8px;
+  }
+
+  .modal-actions {
+    justify-content: stretch;
+  }
+
+  .modal-actions .inko-button {
+    flex: 1;
+  }
+}
+
+@media (max-width: 520px) {
+  .onboarding__row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 7px;
+  }
+
+  .onboarding__secondary {
+    width: 100%;
+  }
+}
+
+@media (max-width: 380px) {
+  .appbar__brand svg:first-child {
+    width: 27px;
+    height: 27px;
+  }
+
+  .appbar__title {
+    font-size: 13px;
+  }
+
+  .appbar__actions .icon-btn {
+    width: 30px;
+    height: 30px;
+  }
+
+  .btn-export {
+    width: 32px;
+    height: 32px;
+  }
+}
+

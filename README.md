@@ -54,7 +54,7 @@ Inko now has two surfaces:
 | Local data | IndexedDB + localStorage fallback |
 | Server data | Next.js Route Handlers writing JSON to `.data/boards/`; SSE room hub + `.data/rooms/` snapshots |
 | Offline | Custom service worker (`public/sw.js`) |
-| Testing | Playwright end-to-end suite (`scripts/e2e.mjs`) |
+| Testing | Playwright end-to-end suite (`scripts/e2e.mjs` runner + `scripts/e2e/*.mjs` flows) |
 | Package manager | pnpm 11 (lockfile committed) |
 
 ## Run it
@@ -108,15 +108,26 @@ src/
   components/
     brand/InkoLogo.tsx     Inko mark, wordmark, lockup
     landing/
-      LandingPage.tsx      Landing composition + GSAP motion
-      HowItWorks.tsx       Interactive three-step showcase (tabs, preview scenes, GSAP)
-      how-it-works.css
-      landing.css
+      LandingPage.tsx      Landing composition, GSAP scroll motion, features/quote/CTA/footer
+      HeroSection.tsx      Hero copy, CTAs, proof points
+      CanvasPreview.tsx    Mock hero canvas preview
+      HowItWorks.tsx       Interactive three-step showcase (tabs, GSAP choreography)
+      HowScenes.tsx        Animated mock scenes rendered in the preview stage
+      how-steps.ts         Showcase step copy
+      styles/              Landing + How It Works CSS split by section (imported in cascade order)
     editor/
       EditorShell.tsx      next/dynamic(ssr:false) boundary
-      InkoEditor.tsx       Custom editor shell + state + cloud + export
-      editor.css           All editor chrome styling
+      InkoEditor.tsx       Editor composition: state wiring + JSX
       BootScreen.tsx
+      components/          Toolbar, TopActions, PropertiesSidebar, SharePanel, ContextMenu,
+                           BoardDrawer, ExportModal, AboutModal, ConfirmNewModal,
+                           OnboardingCard, CornerControls
+      hooks/               useCollab (+ identity/stream hooks), useSceneChange, useEditorIO,
+                           useBoardPersistence, useBoardSession, useContextMenu,
+                           useGlobalShortcuts, useEditorAnimations, useToast
+      lib/                 types, constants, element-actions, style-actions, context-actions,
+                           text-measure, collab-client, editor-utils
+      styles/              Editor CSS split by section (imported in cascade order from InkoEditor.tsx)
     reactbits/             Aurora, SplitText, SpotlightCard, GlareHover (adapted from React Bits)
     PwaRegister.tsx        Registers /sw.js in production
   lib/
@@ -133,7 +144,10 @@ public/
   third-party-notices.txt  Credits and licenses
   licenses/                Full React Bits license text
 scripts/
-  e2e.mjs                  Playwright tests
+  e2e.mjs                  Playwright E2E runner (supports E2E_ONLY=flow1,flow2)
+  e2e/helpers.mjs          Shared browser assertions, console filters, waits
+  e2e/*.mjs                Per-flow suites: landing, desktop, properties, linear-editing,
+                           context-menu, export-import, collab, mobile, offline
   chromium.mjs             Chromium launcher helper
   sync-fonts.mjs           Copies Excalidraw fonts into public/
   make-icons.mjs           Renders icons from inko-mark.svg
@@ -145,7 +159,7 @@ scripts/
 - Excalidraw still renders the scene and handles hit-testing, shapes, text editing, export utilities, image embedding, and history. Inko supplies all visible chrome, the Properties sidebar, and shortcuts around it.
 - Undo/redo buttons dispatch the engine's keyboard undo/redo action to the focused canvas. Zoom uses `updateScene`; fit uses `scrollToContent`.
 - Live collaboration keeps the Excalidraw engine in its normal single-user mode and layers SSE presence + element sync on top: local changes are diffed against server-known versions, POSTed, merged on the server, and reconciled on every client with `reconcileElements`. Remote cursors and selection outlines are rendered through Excalidraw's `appState.collaborators` map (`isCollaborating` + `onPointerUpdate`).
-- Excalidraw CSS is imported in `InkoEditor.tsx` before `editor.css`; brand colours for selection handles and stray dialogs are set through CSS variables scoped to the editor root.
+- Excalidraw CSS is imported in `InkoEditor.tsx` before the split editor style chunks in `src/components/editor/styles/`; the import order preserves the original cascade. Landing and showcase CSS chunks are similarly imported in order from `LandingPage.tsx` / `HowItWorks.tsx`. Brand colours for selection handles and stray dialogs are set through CSS variables scoped to the editor root.
 
 ## Branding & legal
 

@@ -1,0 +1,142 @@
+/* ------------------------------------------------------------------
+   Toast + motion
+------------------------------------------------------------------- */
+.inko-toast {
+  position: absolute;
+  left: 50%;
+  bottom: 84px;
+  transform: translateX(-50%);
+  z-index: 85;
+  max-width: min(92vw, 480px);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 15px;
+  border-radius: 13px;
+  background: #0c2044;
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow: 0 16px 36px rgba(7, 22, 56, 0.3);
+  animation: inko-toast-in 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.inko-toast svg {
+  flex: none;
+  color: #7ed6ff;
+}
+
+.inko-toast.is-success {
+  background: #0e7257;
+}
+
+.inko-toast.is-success svg {
+  color: #b8f5df;
+}
+
+.inko-toast.is-error {
+  background: #b42323;
+}
+
+.inko-toast.is-error svg {
+  color: #ffd0d0;
+}
+
+.inko-toast span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.spin {
+  animation: inko-spin 0.9s linear infinite;
+}
+
+@keyframes inko-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes inko-check-pop {
+  0% {
+    opacity: 0.4;
+    transform: scale(0.72);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes inko-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.82);
+  }
+}
+
+@keyframes inko-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes inko-pop {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(6px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0) scale(1);
+  }
+}
+
+@keyframes inko-drawer-in {
+  from {
+    opacity: 0;
+    transform: translateX(26px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes inko-modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes inko-toast-in {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0) scale(1);
+  }
+}
+

@@ -1,0 +1,467 @@
+/* ------------------------------------------------------------------
+   Share popover
+------------------------------------------------------------------- */
+.inko-editor-root .share-popover-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 58;
+  background: transparent;
+}
+
+.inko-editor-root .share-popover {
+  position: absolute;
+  top: 68px;
+  right: 14px;
+  z-index: 59;
+  width: min(372px, calc(100vw - 24px));
+  max-height: calc(100% - 92px);
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  padding: 17px;
+  overflow-y: auto;
+  border: 1px solid var(--ui-line);
+  border-radius: 22px;
+  background:
+    radial-gradient(300px 150px at 90% 0%, rgba(53, 199, 255, 0.12), transparent 72%),
+    var(--ui-surface-solid);
+  box-shadow: var(--ui-shadow-lg);
+  animation: inko-popover-in 0.18s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.inko-editor-root .share-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.inko-editor-root .share-head > div {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.inko-editor-root .share-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  height: 24px;
+  padding: 0 9px;
+  border-radius: 999px;
+  background: var(--ui-mist);
+  color: var(--ui-primary);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.inko-editor-root .share-head h2 {
+  margin: 0;
+  font-family: var(--ink-display);
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--ui-text);
+}
+
+.inko-editor-root .share-close {
+  width: 30px;
+  height: 30px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--ui-muted);
+  transition: background 0.14s ease, color 0.14s ease;
+}
+
+.inko-editor-root .share-close:hover {
+  background: var(--ui-hover);
+  color: var(--ui-text);
+}
+
+.inko-editor-root .share-copy {
+  margin: 0;
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.55;
+  color: var(--ui-muted);
+}
+
+.inko-editor-root .share-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.inko-editor-root .share-field > span {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ui-text-soft);
+}
+
+.inko-editor-root .share-field input,
+.inko-editor-root .share-join input {
+  width: 100%;
+  height: 38px;
+  min-width: 0;
+  padding: 0 11px;
+  border: 1px solid var(--ui-line-soft);
+  border-radius: 10px;
+  background: var(--ui-mist);
+  color: var(--ui-text);
+  font-family: var(--ink-ui);
+  font-size: 12.5px;
+  font-weight: 600;
+  outline: none;
+  transition: border-color 0.14s ease, background 0.14s ease, box-shadow 0.14s ease;
+}
+
+.inko-editor-root .share-field input:focus,
+.inko-editor-root .share-join input:focus {
+  background: var(--ui-surface-solid);
+  border-color: rgba(18, 104, 255, 0.4);
+  box-shadow: 0 0 0 3px rgba(18, 104, 255, 0.12);
+}
+
+.inko-editor-root .share-primary {
+  width: 100%;
+  height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 14px;
+  border: none;
+  border-radius: 12px;
+  background: var(--ui-gradient);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.005em;
+  box-shadow: var(--ui-shadow-primary);
+  transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+}
+
+.inko-editor-root .share-primary:hover {
+  transform: translateY(-1px);
+  background: var(--ui-gradient-hover);
+  box-shadow: var(--ui-shadow-primary-hover);
+}
+
+.inko-editor-root .share-divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ui-muted);
+  font-size: 10.5px;
+  font-weight: 600;
+}
+
+.inko-editor-root .share-divider::before,
+.inko-editor-root .share-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--ui-line-soft);
+}
+
+.inko-editor-root .share-join {
+  display: flex;
+  gap: 7px;
+}
+
+.inko-editor-root .share-join input {
+  flex: 1;
+}
+
+.inko-editor-root .share-join button,
+.inko-editor-root .share-link-row button {
+  height: 38px;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 13px;
+  border: 1px solid var(--ui-line);
+  border-radius: 10px;
+  background: var(--ui-surface);
+  color: var(--ui-text-soft);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+
+.inko-editor-root .share-join button:hover,
+.inko-editor-root .share-link-row button:hover {
+  background: var(--ui-mist);
+  border-color: rgba(18, 104, 255, 0.3);
+  color: var(--ui-primary);
+}
+
+.inko-editor-root .share-status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--ui-line-soft);
+  border-radius: 12px;
+  background: var(--ui-mist);
+  color: var(--ui-primary);
+}
+
+.inko-editor-root .share-status.is-connected {
+  border-color: rgba(16, 185, 129, 0.28);
+  background: rgba(236, 253, 245, 0.8);
+  color: #0b8a63;
+}
+
+.inko-editor-root.theme-dark .share-status.is-connected {
+  background: rgba(12, 62, 49, 0.62);
+  color: #7fe3b8;
+}
+
+.inko-editor-root .share-status.is-error {
+  border-color: rgba(224, 82, 82, 0.28);
+  background: rgba(254, 242, 242, 0.8);
+  color: #c0392b;
+}
+
+.inko-editor-root.theme-dark .share-status.is-error {
+  background: rgba(91, 24, 24, 0.55);
+  color: #ff9d9d;
+}
+
+.inko-editor-root .share-status > div {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.inko-editor-root .share-status strong {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ui-text);
+}
+
+.inko-editor-root .share-status small {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--ui-muted);
+}
+
+.inko-editor-root .share-link-row {
+  display: flex;
+  gap: 7px;
+}
+
+.inko-editor-root .share-link-row input {
+  flex: 1;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--ui-muted);
+}
+
+.inko-editor-root .share-people {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.inko-editor-root .share-people__row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 9px;
+  border: 1px solid var(--ui-line-soft);
+  border-radius: 11px;
+  background: var(--ui-surface);
+}
+
+.inko-editor-root .share-avatar {
+  width: 28px;
+  height: 28px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border: 1.5px solid;
+  border-radius: 50%;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.inko-editor-root .share-people__row > div {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.inko-editor-root .share-people__row strong {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ui-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.inko-editor-root .share-people__row strong em {
+  margin-left: 3px;
+  font-style: normal;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--ui-muted);
+}
+
+.inko-editor-root .share-people__row small {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--ui-muted);
+}
+
+.inko-editor-root .share-empty {
+  margin: 2px 0 0;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--ui-muted);
+}
+
+.inko-editor-root .share-leave {
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 12px;
+  border: 1px solid var(--ui-line-soft);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ui-muted);
+  font-size: 12px;
+  font-weight: 700;
+  transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+
+.inko-editor-root .share-leave:hover {
+  background: rgba(224, 82, 82, 0.08);
+  border-color: rgba(224, 82, 82, 0.24);
+  color: #c0392b;
+}
+
+.inko-editor-root.theme-dark .share-leave:hover {
+  color: #ff9d9d;
+}
+
+.inko-editor-root .floating-share:focus-visible,
+.inko-editor-root .canvas-board-btn:focus-visible,
+.inko-editor-root .props-close:focus-visible,
+.inko-editor-root .prop-option:focus-visible,
+.inko-editor-root .prop-swatch:focus-visible,
+.inko-editor-root .share-close:focus-visible,
+.inko-editor-root .share-primary:focus-visible,
+.inko-editor-root .share-join button:focus-visible,
+.inko-editor-root .share-link-row button:focus-visible,
+.inko-editor-root .share-leave:focus-visible {
+  outline: 3px solid rgba(18, 104, 255, 0.36);
+  outline-offset: 2px;
+}
+
+/* Medium desktops: keep the toolbar and top-right cluster from colliding */
+@media (max-width: 1120px) and (min-width: 901px) {
+  .inko-editor-root .floating-share,
+  .inko-editor-root .floating-export {
+    width: 42px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .inko-editor-root .floating-share span,
+  .inko-editor-root .floating-share__dot,
+  .inko-editor-root .floating-export span {
+    display: none;
+  }
+}
+
+/* Mobile / compact screens */
+@media (max-width: 900px) {
+  .inko-editor-root .floating-share {
+    position: relative;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    justify-content: center;
+    border-radius: 12px;
+  }
+
+  .inko-editor-root .floating-share span,
+  .inko-editor-root .floating-share__dot {
+    display: none;
+  }
+
+  .inko-editor-root .props-sidebar {
+    top: 60px;
+    left: 8px;
+    width: min(292px, calc(100vw - 16px));
+    max-height: calc(100% - 132px);
+    border-radius: 18px;
+  }
+
+  .inko-editor-root .share-popover {
+    top: 60px;
+    right: 8px;
+    left: 8px;
+    width: auto;
+    max-height: calc(100% - 132px);
+    border-radius: 20px;
+  }
+}
+
+/* Status toasts never intercept clicks on editor chrome. */
+.inko-editor-root .inko-toast {
+  pointer-events: none;
+}
+
+@media (max-width: 900px) {
+  .inko-editor-root .inko-toast {
+    top: auto;
+    bottom: 70px;
+  }
+}
+
+/* Arrowhead start/end pickers in the Properties sidebar */
+.inko-editor-root .prop-arrowhead-row {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.inko-editor-root .prop-sublabel {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
+  color: var(--ui-muted);
+}
+
+.inko-editor-root .prop-options--arrowheads {
+  flex-wrap: nowrap;
+  gap: 5px;
+}
+
+.inko-editor-root .prop-option--arrowhead {
+  width: 40px;
+  height: 32px;
+  border-radius: 9px;
+}

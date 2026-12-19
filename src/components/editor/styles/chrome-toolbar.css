@@ -1,0 +1,368 @@
+/* ==================================================================
+   Clean canvas chrome — minimal floating islands + left sidebar
+================================================================== */
+.inko-editor-root .canvas-menu-btn {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 45;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--ui-line);
+  border-radius: 13px;
+  background: var(--ui-surface);
+  color: var(--ui-text-soft);
+  box-shadow: var(--ui-shadow-sm);
+  backdrop-filter: blur(18px) saturate(1.2);
+  -webkit-backdrop-filter: blur(18px) saturate(1.2);
+  transition:
+    transform 0.16s ease,
+    background 0.16s ease,
+    border-color 0.16s ease,
+    box-shadow 0.16s ease,
+    color 0.16s ease;
+}
+
+.inko-editor-root .canvas-menu-btn:hover {
+  transform: translateY(-1px);
+  border-color: rgba(18, 104, 255, 0.28);
+  background: var(--ui-surface-solid);
+  box-shadow: var(--ui-shadow-md);
+  color: var(--ui-text);
+}
+
+.inko-editor-root .canvas-menu-btn:focus-visible,
+.inko-editor-root .floating-export:focus-visible,
+.inko-editor-root .floating-icon-btn:focus-visible,
+.inko-editor-root .style-trigger:focus-visible,
+.inko-editor-root .drawer-title:focus-visible,
+.inko-editor-root .drawer-export:focus-visible {
+  outline: 3px solid rgba(18, 104, 255, 0.36);
+  outline-offset: 2px;
+}
+
+.inko-editor-root .canvas-top-right {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 45;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.inko-editor-root .mobile-history {
+  display: none;
+  align-items: center;
+  gap: 6px;
+}
+
+.inko-editor-root .floating-icon-btn {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--ui-line);
+  border-radius: 13px;
+  background: var(--ui-surface);
+  color: var(--ui-text-soft);
+  box-shadow: var(--ui-shadow-sm);
+  backdrop-filter: blur(18px) saturate(1.2);
+  -webkit-backdrop-filter: blur(18px) saturate(1.2);
+  transition:
+    transform 0.16s ease,
+    background 0.16s ease,
+    border-color 0.16s ease,
+    box-shadow 0.16s ease,
+    color 0.16s ease;
+}
+
+.inko-editor-root .floating-icon-btn:hover {
+  transform: translateY(-1px);
+  border-color: rgba(18, 104, 255, 0.28);
+  background: var(--ui-surface-solid);
+  box-shadow: var(--ui-shadow-md);
+  color: var(--ui-text);
+}
+
+.inko-editor-root .floating-export {
+  height: 42px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 16px 0 14px;
+  border: none;
+  border-radius: 13px;
+  background: var(--ui-gradient);
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+  box-shadow: var(--ui-shadow-primary);
+  transition:
+    transform 0.16s ease,
+    box-shadow 0.16s ease,
+    background 0.16s ease;
+}
+
+.inko-editor-root .floating-export:hover {
+  transform: translateY(-1px);
+  background: var(--ui-gradient-hover);
+  box-shadow: var(--ui-shadow-primary-hover);
+}
+
+.inko-editor-root .floating-export:active {
+  transform: translateY(0) scale(0.99);
+}
+
+.inko-editor-root .floating-export svg {
+  flex: none;
+}
+
+/* Compact top-center (desktop) / bottom (mobile) icon palette */
+.inko-editor-root .tool-dock {
+  position: absolute;
+  top: 12px;
+  bottom: auto;
+  left: 50%;
+  right: auto;
+  transform: translateX(-50%);
+  z-index: 45;
+  height: 46px;
+  max-width: calc(100vw - 24px);
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  padding: 5px;
+  overflow: visible;
+  border: 1px solid var(--ui-line);
+  border-radius: 16px;
+  background: var(--ui-surface);
+  box-shadow: var(--ui-shadow-sm);
+  backdrop-filter: blur(18px) saturate(1.25);
+  -webkit-backdrop-filter: blur(18px) saturate(1.25);
+}
+
+.inko-editor-root .tool-btn {
+  width: 36px;
+  height: 36px;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ui-text-soft);
+  transition:
+    background 0.16s ease,
+    color 0.16s ease,
+    box-shadow 0.16s ease;
+}
+
+.inko-editor-root .tool-btn__label {
+  display: none;
+}
+
+.inko-editor-root .tool-btn:hover {
+  background: var(--ui-hover);
+  color: var(--ui-text);
+}
+
+.inko-editor-root .tool-btn.is-active,
+.inko-editor-root .tool-split.is-active .tool-btn--main,
+.inko-editor-root .tool-split.is-active .tool-caret,
+.inko-editor-root .tool-btn.is-active:hover {
+  background: linear-gradient(180deg, #2f8dff 0%, #0e64ef 100%);
+  color: #ffffff;
+  box-shadow: 0 6px 14px rgba(18, 104, 255, 0.26);
+}
+
+.inko-editor-root .tool-btn--main {
+  width: 36px;
+  padding-right: 0;
+  border-radius: 10px 4px 4px 10px;
+}
+
+.inko-editor-root .tool-split {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+}
+
+.inko-editor-root .tool-caret {
+  width: 18px;
+  height: 36px;
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
+  border: none;
+  border-radius: 4px 10px 10px 4px;
+  background: transparent;
+  color: var(--ui-muted);
+  transition:
+    background 0.16s ease,
+    color 0.16s ease,
+    box-shadow 0.16s ease;
+}
+
+.inko-editor-root .tool-caret:hover {
+  background: var(--ui-hover);
+  color: var(--ui-text);
+}
+
+.inko-editor-root .tool-dock__rule {
+  width: 1px;
+  height: 20px;
+  margin: 0 4px;
+  background: var(--ui-line-soft);
+  flex: none;
+}
+
+.inko-editor-root .tool-flyout {
+  top: calc(100% + 14px);
+  bottom: auto;
+  left: 50%;
+  z-index: 50;
+  width: 172px;
+  padding: 6px;
+  border: 1px solid var(--ui-line);
+  border-radius: 14px;
+  background: var(--ui-surface-solid);
+  box-shadow: var(--ui-shadow-lg);
+  animation: inko-pop 0.18s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.inko-editor-root .tool-flyout::after {
+  top: 0;
+  bottom: auto;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  transform: translate(-50%, -50%) rotate(45deg);
+  background: var(--ui-surface-solid);
+  border-left: 1px solid var(--ui-line);
+  border-top: 1px solid var(--ui-line);
+  border-right: none;
+  border-bottom: none;
+}
+
+/* Style dropdown */
+.inko-editor-root .style-anchor {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+}
+
+.inko-editor-root .style-trigger {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ui-text-soft);
+  transition:
+    background 0.16s ease,
+    color 0.16s ease,
+    box-shadow 0.16s ease;
+}
+
+.inko-editor-root .style-trigger:hover {
+  background: var(--ui-hover);
+  color: var(--ui-text);
+}
+
+.inko-editor-root .style-trigger.is-active {
+  background: linear-gradient(180deg, #2f8dff 0%, #0e64ef 100%);
+  color: #ffffff;
+  box-shadow: 0 6px 14px rgba(18, 104, 255, 0.26);
+}
+
+.inko-editor-root .style-trigger__dot {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  width: 6px;
+  height: 6px;
+  border: 1.5px solid var(--ui-surface-solid);
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px rgba(15, 42, 95, 0.2);
+}
+
+.inko-editor-root .style-trigger.is-active .style-trigger__dot {
+  border-color: #ffffff;
+  box-shadow: none;
+}
+
+.inko-editor-root .style-popover {
+  position: absolute;
+  top: calc(100% + 14px);
+  right: -6px;
+  z-index: 50;
+  width: 306px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  padding: 13px 13px 12px;
+  border: 1px solid var(--ui-line);
+  border-radius: 16px;
+  background: var(--ui-surface-solid);
+  box-shadow: var(--ui-shadow-lg);
+  animation: inko-popover-in 0.18s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.inko-editor-root .style-popover::before {
+  content: "";
+  position: absolute;
+  top: -5px;
+  right: 19px;
+  width: 10px;
+  height: 10px;
+  background: var(--ui-surface-solid);
+  border-left: 1px solid var(--ui-line);
+  border-top: 1px solid var(--ui-line);
+  transform: rotate(45deg);
+}
+
+.inko-editor-root .style-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.inko-editor-root .style-row > .stylebar__label {
+  width: 30px;
+  flex: none;
+}
+
+.inko-editor-root .style-row .swatches {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.inko-editor-root .style-row--split {
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.inko-editor-root .style-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
