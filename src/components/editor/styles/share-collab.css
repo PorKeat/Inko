@@ -439,29 +439,3 @@
     bottom: 70px;
   }
 }
-
-/* Arrowhead start/end pickers in the Properties sidebar */
-.inko-editor-root .prop-arrowhead-row {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-}
-
-.inko-editor-root .prop-sublabel {
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.045em;
-  text-transform: uppercase;
-  color: var(--ui-muted);
-}
-
-.inko-editor-root .prop-options--arrowheads {
-  flex-wrap: nowrap;
-  gap: 5px;
-}
-
-.inko-editor-root .prop-option--arrowhead {
-  width: 40px;
-  height: 32px;
-  border-radius: 9px;
-}

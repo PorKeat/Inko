@@ -49,6 +49,18 @@ export default async function propertiesFlow(browser) {
   await page.getByRole("button", { name: "Toggle properties sidebar" }).click();
   await page.waitForSelector(".props-sidebar");
   assert.equal(await page.locator(".props-head span").innerText(), "1 element selected");
+  assert.equal(await page.locator(".props-kind").innerText(), "ARROW");
+  const arrowSections = await page
+    .locator(".props-sidebar [data-prop-section]")
+    .evaluateAll((nodes) => nodes.map((node) => node.getAttribute("data-prop-section")));
+  assert.deepEqual(arrowSections, [
+    "stroke",
+    "strokeWidth",
+    "strokeStyle",
+    "roughness",
+    "arrowType",
+    "arrowheads",
+  ]);
   await page.getByRole("button", { name: "Round arrow" }).click();
   await page.waitForTimeout(200);
   let arrow = await page.evaluate(() => {
@@ -84,6 +96,19 @@ export default async function propertiesFlow(browser) {
   await page.waitForFunction(() => window.__inkoApi.getSceneElements().filter((el) => !el.isDeleted).length === 2);
   await page.waitForTimeout(250);
   assert.equal(await page.locator(".props-head span").innerText(), "1 element selected");
+  assert.equal(await page.locator(".props-kind").innerText(), "RECTANGLE");
+  const shapeSections = await page
+    .locator(".props-sidebar [data-prop-section]")
+    .evaluateAll((nodes) => nodes.map((node) => node.getAttribute("data-prop-section")));
+  assert.deepEqual(shapeSections, [
+    "stroke",
+    "background",
+    "fill",
+    "strokeWidth",
+    "strokeStyle",
+    "roughness",
+    "edges",
+  ]);
   await page.locator('.prop-swatch:not(.prop-swatch--fill)[aria-label="Sky"]').click();
   await page.locator('.prop-swatch--fill[aria-label="Lilac"]').click();
   await page.getByRole("button", { name: "Hachure fill" }).click();
@@ -125,6 +150,12 @@ export default async function propertiesFlow(browser) {
   });
   await page.waitForTimeout(250);
   assert.equal(await page.locator(".props-head span").innerText(), "1 element selected");
+  assert.equal(await page.locator(".props-kind").innerText(), "TEXT");
+  const textSections = await page
+    .locator(".props-sidebar [data-prop-section]")
+    .evaluateAll((nodes) => nodes.map((node) => node.getAttribute("data-prop-section")));
+  assert.deepEqual(textSections, ["stroke", "fontFamily", "fontSize"]);
+  assert.equal(await page.locator(".prop-label").first().innerText(), "TEXT COLOR");
   await page.getByRole("button", { name: "Normal font" }).click();
   await page.getByRole("button", { name: "Extra large text" }).click();
   await page.waitForTimeout(350);

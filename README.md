@@ -11,7 +11,7 @@ Inko now has two surfaces:
 
 - **Toolbar + Properties sidebar**
   - Top-center floating toolbar with 12 tools: Lock selection, Pan, Select, Rectangle, Diamond, Ellipse, Arrow, Line, Draw, Text, Image, Erase. On mobile the same 12 buttons fit edge to edge at the bottom without scrolling.
-  - Top-left button toggles the Properties sidebar. When elements are selected it edits them live — Stroke, Background, Fill style (hachure, cross-hatch, solid), Stroke width, Stroke style (solid, dashed, dotted), Sloppiness (Architect, Artist, Cartoonist), Edges (sharp, round), Arrow type (sharp, round, elbow), Arrowheads (start and end: none, arrow, triangle, bar, dot), Font family (hand-drawn, normal, code), and Font size (S / M / L / XL).
+  - Top-left button toggles the Properties sidebar. It adapts to what you select, showing a type badge and only relevant controls: shapes get Stroke, Background, Fill style (hachure, cross-hatch, solid), Stroke width, Stroke style (solid, dashed, dotted), Sloppiness (Architect, Artist, Cartoonist) and Edges (sharp, round); arrows get stroke controls plus Arrow type (sharp, round, elbow) and Arrowheads (start/end: none, arrow, triangle, bar, dot); lines and free-draw get stroke controls; text gets text color, Font family (hand-drawn, normal, code) and Font size (S / M / L / XL). Mixed selections show only shared controls, containers with bound labels also expose text controls, and with nothing selected the sidebar shows defaults for new shapes.
   - Flexible arrow/line point editing: selecting a single arrow or line opens the multi-point editor automatically. Drag any vertex to reshape it, drag any segment midpoint to add a new point, or drag the body to move the whole shape. Arrowheads can be placed on both ends independently, and arrow types (sharp / round / elbow) keep point editing ready.
   - With nothing selected the same controls set defaults for the next shape you draw.
   - Font changes re-measure standalone and bound text so it wraps and centers cleanly.
@@ -82,7 +82,7 @@ The suite covers:
 
 - Landing page: Aurora, SplitText, SpotlightCard, GSAP sections, interactive three-step showcase (tabs swap GSAP preview scenes), CTA links, no external requests.
 - Desktop editor: custom chrome hides Excalidraw UI; blank canvas; 12-tool toolbar; Properties sidebar swatches; draw; undo/redo; title rename; autosave + reload; PNG/SVG/JSON export; cloud save + reopen; dark theme/paper persistence; new-canvas guard; local file import; About sheet.
-- Properties flow: sidebar selection header; stroke/fill/fill-style/width/stroke-style/sloppiness/edges/arrow-type/font-family/font-size edits; elbow arrow points; text re-measurement; toolbar lock/unlock; Escape closes the sidebar.
+- Properties flow: contextual sidebar type badge and sections (arrow, shape, text), stroke/fill/fill-style/width/stroke-style/sloppiness/edges/arrow-type/font-family/font-size edits, elbow arrow points, text re-measurement, toolbar lock/unlock, Escape closes the sidebar.
 - Linear editing flow: arrows and lines open in the flexible multi-point editor; repeated midpoint drags add points; vertex drag moves one point; body drag moves the whole shape; start/end arrowheads (including heads on both ends); sharp/round/elbow switches keep editing ready.
 - Context menu: right-click selection, viewport clamping, cut/copy/paste (including bound labels), duplicate, delete, copy/paste styles, group/ungroup, Arrange submenu, lock/unlock, wrap in frame, copy as PNG/SVG/text to the system clipboard, and the empty-canvas menu.
 - Collaboration: Share panel, copy invite link to clipboard, auto-join via `/app?room=…`, named presence + remote cursors, two-way scene sync, live sidebar styling propagation, join-by-code third participant, and leave cleanup.
@@ -126,7 +126,7 @@ src/
                            useBoardPersistence, useBoardSession, useContextMenu,
                            useGlobalShortcuts, useEditorAnimations, useToast
       lib/                 types, constants, element-actions, style-actions, context-actions,
-                           text-measure, collab-client, editor-utils
+                           property-sections, text-measure, collab-client, editor-utils
       styles/              Editor CSS split by section (imported in cascade order from InkoEditor.tsx)
     reactbits/             Aurora, SplitText, SpotlightCard, GlareHover (adapted from React Bits)
     PwaRegister.tsx        Registers /sw.js in production

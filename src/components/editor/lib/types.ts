@@ -107,3 +107,10 @@ export type CollabElement = Record<string, unknown> & {
   version: number;
   versionNonce: number;
 };
+
+export type SelectionInfo = {
+  count: number;
+  allLocked: boolean;
+  types: string[];
+  hasBoundText: boolean;
+};

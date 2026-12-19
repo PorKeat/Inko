@@ -1,7 +1,8 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { FONT_FAMILY } from "@excalidraw/excalidraw";
-import { PenLine, X } from "lucide-react";
+import { MousePointer2, PenLine, X } from "lucide-react";
 import {
   ARROWHEAD_OPTIONS,
   ARROW_TYPE_OPTIONS,
@@ -15,23 +16,25 @@ import {
   STROKE_STYLE_OPTIONS,
   STROKE_WIDTHS,
 } from "../lib/constants";
-import type { ArrowheadValue, StylePatch, StyleState } from "../lib/types";
+import {
+  resolvePropertyContext,
+  type SectionKey,
+} from "../lib/property-sections";
+import type {
+  ArrowheadValue,
+  SelectionInfo,
+  StylePatch,
+  StyleState,
+} from "../lib/types";
 
 type PropertiesSidebarProps = {
   styleState: StyleState;
-  selectionInfo: { count: number; allLocked: boolean };
+  selectionInfo: SelectionInfo;
   onStyleChange: (patch: StylePatch) => void;
   onClose: () => void;
 };
 
-/** Left Properties sidebar — edits the current selection or canvas defaults. */
-export default function PropertiesSidebar({
-  styleState,
-  selectionInfo,
-  onStyleChange,
-  onClose,
-}: PropertiesSidebarProps) {
-const renderArrowheadIcon = (value: ArrowheadValue, side: "start" | "end") => {
+function renderArrowheadIcon(value: ArrowheadValue, side: "start" | "end") {
   const atStart = side === "start";
   return (
     <svg viewBox="0 0 28 16" width="24" height="14" aria-hidden="true">
@@ -73,134 +76,216 @@ const renderArrowheadIcon = (value: ArrowheadValue, side: "start" | "end") => {
       ) : null}
     </svg>
   );
-};
+}
+
+function PropSection({
+  id,
+  label,
+  children,
+}: {
+  id: SectionKey;
+  label: string;
+  children: ReactNode;
+}) {
+  return (
+    <section className="prop-section" data-prop-section={id}>
+      <span className="prop-label">{label}</span>
+      {children}
+    </section>
+  );
+}
+
+/** Left Properties sidebar — shows only controls for the selected element type. */
+export default function PropertiesSidebar({
+  styleState,
+  selectionInfo,
+  onStyleChange,
+  onClose,
+}: PropertiesSidebarProps) {
+  const { kind, sections, isCanvas } = resolvePropertyContext(selectionInfo);
+  const show = (key: SectionKey) => sections.includes(key);
+  const isText = selectionInfo.types.length === 1 && selectionInfo.types[0] === "text";
 
   return (
-        <aside className="props-sidebar" id="props-sidebar" aria-label="Properties">
-          <div className="props-head">
-            <div>
-              <strong>Properties</strong>
-              <span>
-                {selectionInfo.count > 0
-                  ? `${selectionInfo.count} ${selectionInfo.count === 1 ? "element" : "elements"} selected`
-                  : "Canvas defaults"}
-              </span>
-            </div>
-            <button
-              type="button"
-              className="props-close"
-              onClick={() => onClose()}
-              aria-label="Close properties"
-            >
-              <X size={16} />
-            </button>
+    <aside className="props-sidebar" id="props-sidebar" aria-label="Properties">
+      <div className="props-head">
+        <div>
+          <div className="props-head__title">
+            <strong>Properties</strong>
+            <em className="props-kind" data-kind={kind}>
+              {kind}
+            </em>
           </div>
-          <div className="props-scroll">
-            <section className="prop-section">
-              <span className="prop-label">Stroke</span>
-              <div className="prop-swatches">
-                {STROKE_COLORS.map((color) => (
+          <span>
+            {selectionInfo.count > 0
+              ? `${selectionInfo.count} ${selectionInfo.count === 1 ? "element" : "elements"} selected`
+              : "Canvas defaults"}
+          </span>
+        </div>
+        <button
+          type="button"
+          className="props-close"
+          onClick={() => onClose()}
+          aria-label="Close properties"
+        >
+          <X size={16} />
+        </button>
+      </div>
+
+      <div className="props-scroll">
+        {isCanvas ? (
+          <div className="props-hint">
+            <MousePointer2 size={14} strokeWidth={1.9} />
+            <p>Select an element to edit it. These defaults apply to new shapes.</p>
+          </div>
+        ) : sections.length === 0 ? (
+          <div className="props-hint">
+            <MousePointer2 size={14} strokeWidth={1.9} />
+            <p>These elements don&apos;t share editable properties. Select one type to style it.</p>
+          </div>
+        ) : null}
+
+        {show("stroke") ? (
+          <PropSection id="stroke" label={isText ? "Text color" : "Stroke"}>
+            <div className="prop-swatches">
+              {STROKE_COLORS.map((color) => {
+                const active =
+                  styleState.stroke.toLowerCase() === color.value.toLowerCase();
+                return (
                   <button
                     key={color.value}
                     type="button"
-                    className={`prop-swatch${styleState.stroke.toLowerCase() === color.value.toLowerCase() ? " is-active" : ""}`}
+                    className={`prop-swatch${active ? " is-active" : ""}`}
                     style={{ background: color.value }}
                     onClick={() => onStyleChange({ stroke: color.value })}
                     aria-label={color.name}
                     title={color.name}
-                    aria-pressed={styleState.stroke.toLowerCase() === color.value.toLowerCase()}
+                    aria-pressed={active}
                   />
-                ))}
-              </div>
-            </section>
+                );
+              })}
+            </div>
+          </PropSection>
+        ) : null}
 
-            <section className="prop-section">
-              <span className="prop-label">Background</span>
-              <div className="prop-swatches">
-                {FILL_COLORS.map((color) => (
+        {show("background") ? (
+          <PropSection id="background" label="Background">
+            <div className="prop-swatches">
+              {FILL_COLORS.map((color) => {
+                const active =
+                  styleState.fill.toLowerCase() === color.value.toLowerCase();
+                return (
                   <button
                     key={color.value}
                     type="button"
-                    className={`prop-swatch prop-swatch--fill${styleState.fill.toLowerCase() === color.value.toLowerCase() ? " is-active" : ""}${color.value === "transparent" ? " is-none" : ""}`}
-                    style={{ background: color.value === "transparent" ? undefined : color.value }}
+                    className={`prop-swatch prop-swatch--fill${active ? " is-active" : ""}${color.value === "transparent" ? " is-none" : ""}`}
+                    style={{
+                      background:
+                        color.value === "transparent" ? undefined : color.value,
+                    }}
                     onClick={() => onStyleChange({ fill: color.value })}
                     aria-label={color.name}
                     title={color.name}
-                    aria-pressed={styleState.fill.toLowerCase() === color.value.toLowerCase()}
+                    aria-pressed={active}
                   />
-                ))}
-              </div>
-            </section>
+                );
+              })}
+            </div>
+          </PropSection>
+        ) : null}
 
-            <section className="prop-section">
-              <span className="prop-label">Fill</span>
-              <div className="prop-options prop-options--compact">
-                {FILL_STYLE_OPTIONS.map((option) => (
+        {show("fill") ? (
+          <PropSection id="fill" label="Fill style">
+            <div className="prop-options">
+              {FILL_STYLE_OPTIONS.map((option) => {
+                const active = styleState.fillStyle === option.value;
+                return (
                   <button
                     key={option.value}
                     type="button"
-                    className={`prop-option${styleState.fillStyle === option.value ? " is-active" : ""}`}
+                    className={`prop-option${active ? " is-active" : ""}`}
                     onClick={() => onStyleChange({ fillStyle: option.value })}
                     aria-label={option.label}
                     title={option.label}
-                    aria-pressed={styleState.fillStyle === option.value}
+                    aria-pressed={active}
                   >
-                    <span className={`prop-fill-icon prop-fill-icon--${option.value}`} aria-hidden="true" />
+                    <span
+                      className={`prop-fill-icon prop-fill-icon--${option.value}`}
+                      aria-hidden="true"
+                    />
                   </button>
-                ))}
-              </div>
-            </section>
+                );
+              })}
+            </div>
+          </PropSection>
+        ) : null}
 
-            <section className="prop-section">
-              <span className="prop-label">Stroke width</span>
-              <div className="prop-options prop-options--compact">
-                {STROKE_WIDTHS.map((width) => (
+        {show("strokeWidth") ? (
+          <PropSection id="strokeWidth" label="Stroke width">
+            <div className="prop-options">
+              {STROKE_WIDTHS.map((width) => {
+                const active = Number(styleState.strokeWidth) === width.value;
+                return (
                   <button
                     key={width.value}
                     type="button"
-                    className={`prop-option${Number(styleState.strokeWidth) === width.value ? " is-active" : ""}`}
+                    className={`prop-option${active ? " is-active" : ""}`}
                     onClick={() => onStyleChange({ strokeWidth: width.value })}
                     aria-label={`${width.label} stroke width`}
                     title={`${width.label} line`}
-                    aria-pressed={Number(styleState.strokeWidth) === width.value}
+                    aria-pressed={active}
                   >
-                    <span className={`prop-line prop-line--${width.short.toLowerCase()}`} aria-hidden="true" />
+                    <span
+                      className={`prop-line prop-line--${width.short.toLowerCase()}`}
+                      aria-hidden="true"
+                    />
                   </button>
-                ))}
-              </div>
-            </section>
+                );
+              })}
+            </div>
+          </PropSection>
+        ) : null}
 
-            <section className="prop-section">
-              <span className="prop-label">Stroke style</span>
-              <div className="prop-options prop-options--compact">
-                {STROKE_STYLE_OPTIONS.map((option) => (
+        {show("strokeStyle") ? (
+          <PropSection id="strokeStyle" label="Stroke style">
+            <div className="prop-options">
+              {STROKE_STYLE_OPTIONS.map((option) => {
+                const active = styleState.strokeStyle === option.value;
+                return (
                   <button
                     key={option.value}
                     type="button"
-                    className={`prop-option${styleState.strokeStyle === option.value ? " is-active" : ""}`}
+                    className={`prop-option${active ? " is-active" : ""}`}
                     onClick={() => onStyleChange({ strokeStyle: option.value })}
                     aria-label={option.label}
                     title={option.label}
-                    aria-pressed={styleState.strokeStyle === option.value}
+                    aria-pressed={active}
                   >
-                    <span className={`prop-stroke-icon prop-stroke-icon--${option.value}`} aria-hidden="true" />
+                    <span
+                      className={`prop-stroke-icon prop-stroke-icon--${option.value}`}
+                      aria-hidden="true"
+                    />
                   </button>
-                ))}
-              </div>
-            </section>
+                );
+              })}
+            </div>
+          </PropSection>
+        ) : null}
 
-            <section className="prop-section">
-              <span className="prop-label">Sloppiness</span>
-              <div className="prop-options prop-options--compact">
-                {SLOPPINESS_OPTIONS.map((option) => (
+        {show("roughness") ? (
+          <PropSection id="roughness" label="Sloppiness">
+            <div className="prop-options">
+              {SLOPPINESS_OPTIONS.map((option) => {
+                const active = Number(styleState.roughness) === option.value;
+                return (
                   <button
                     key={option.value}
                     type="button"
-                    className={`prop-option${Number(styleState.roughness) === option.value ? " is-active" : ""}`}
+                    className={`prop-option${active ? " is-active" : ""}`}
                     onClick={() => onStyleChange({ roughness: option.value })}
                     aria-label={option.label}
                     title={option.label}
-                    aria-pressed={Number(styleState.roughness) === option.value}
+                    aria-pressed={active}
                   >
                     <svg viewBox="0 0 28 16" width="24" height="14" aria-hidden="true">
                       <path
@@ -218,22 +303,26 @@ const renderArrowheadIcon = (value: ArrowheadValue, side: "start" | "end") => {
                       />
                     </svg>
                   </button>
-                ))}
-              </div>
-            </section>
+                );
+              })}
+            </div>
+          </PropSection>
+        ) : null}
 
-            <section className="prop-section">
-              <span className="prop-label">Edges</span>
-              <div className="prop-options prop-options--compact">
-                {EDGE_OPTIONS.map((option) => (
+        {show("edges") ? (
+          <PropSection id="edges" label="Edges">
+            <div className="prop-options">
+              {EDGE_OPTIONS.map((option) => {
+                const active = styleState.edges === option.value;
+                return (
                   <button
                     key={option.value}
                     type="button"
-                    className={`prop-option${styleState.edges === option.value ? " is-active" : ""}`}
+                    className={`prop-option${active ? " is-active" : ""}`}
                     onClick={() => onStyleChange({ edges: option.value })}
                     aria-label={option.label}
                     title={option.label}
-                    aria-pressed={styleState.edges === option.value}
+                    aria-pressed={active}
                   >
                     <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
                       <rect
@@ -248,22 +337,26 @@ const renderArrowheadIcon = (value: ArrowheadValue, side: "start" | "end") => {
                       />
                     </svg>
                   </button>
-                ))}
-              </div>
-            </section>
+                );
+              })}
+            </div>
+          </PropSection>
+        ) : null}
 
-            <section className="prop-section">
-              <span className="prop-label">Arrow type</span>
-              <div className="prop-options prop-options--compact">
-                {ARROW_TYPE_OPTIONS.map((option) => (
+        {show("arrowType") ? (
+          <PropSection id="arrowType" label="Arrow type">
+            <div className="prop-options">
+              {ARROW_TYPE_OPTIONS.map((option) => {
+                const active = styleState.arrowType === option.value;
+                return (
                   <button
                     key={option.value}
                     type="button"
-                    className={`prop-option${styleState.arrowType === option.value ? " is-active" : ""}`}
+                    className={`prop-option${active ? " is-active" : ""}`}
                     onClick={() => onStyleChange({ arrowType: option.value })}
                     aria-label={option.label}
                     title={option.label}
-                    aria-pressed={styleState.arrowType === option.value}
+                    aria-pressed={active}
                   >
                     <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
                       <path
@@ -282,70 +375,81 @@ const renderArrowheadIcon = (value: ArrowheadValue, side: "start" | "end") => {
                       />
                     </svg>
                   </button>
-                ))}
-              </div>
-            </section>
+                );
+              })}
+            </div>
+          </PropSection>
+        ) : null}
 
-            <section className="prop-section">
-              <span className="prop-label">Arrowheads</span>
-              <div className="prop-arrowhead-row">
-                <span className="prop-sublabel">Start</span>
-                <div
-                  className="prop-options prop-options--arrowheads"
-                  role="group"
-                  aria-label="Start arrowhead"
-                >
-                  {ARROWHEAD_OPTIONS.map((option) => (
+        {show("arrowheads") ? (
+          <PropSection id="arrowheads" label="Arrowheads">
+            <div className="prop-arrowhead-row">
+              <span className="prop-sublabel">Start</span>
+              <div
+                className="prop-options prop-options--arrowheads"
+                role="group"
+                aria-label="Start arrowhead"
+              >
+                {ARROWHEAD_OPTIONS.map((option) => {
+                  const active = styleState.startArrowhead === option.value;
+                  return (
                     <button
                       key={`start-${option.label}`}
                       type="button"
-                      className={`prop-option prop-option--arrowhead${styleState.startArrowhead === option.value ? " is-active" : ""}`}
+                      className={`prop-option prop-option--arrowhead${active ? " is-active" : ""}`}
                       onClick={() => onStyleChange({ startArrowhead: option.value })}
                       aria-label={`${option.label} start arrowhead`}
                       title={`Start: ${option.label}`}
-                      aria-pressed={styleState.startArrowhead === option.value}
+                      aria-pressed={active}
                     >
                       {renderArrowheadIcon(option.value, "start")}
                     </button>
-                  ))}
-                </div>
+                  );
+                })}
               </div>
-              <div className="prop-arrowhead-row">
-                <span className="prop-sublabel">End</span>
-                <div
-                  className="prop-options prop-options--arrowheads"
-                  role="group"
-                  aria-label="End arrowhead"
-                >
-                  {ARROWHEAD_OPTIONS.map((option) => (
+            </div>
+            <div className="prop-arrowhead-row">
+              <span className="prop-sublabel">End</span>
+              <div
+                className="prop-options prop-options--arrowheads"
+                role="group"
+                aria-label="End arrowhead"
+              >
+                {ARROWHEAD_OPTIONS.map((option) => {
+                  const active = styleState.endArrowhead === option.value;
+                  return (
                     <button
                       key={`end-${option.label}`}
                       type="button"
-                      className={`prop-option prop-option--arrowhead${styleState.endArrowhead === option.value ? " is-active" : ""}`}
+                      className={`prop-option prop-option--arrowhead${active ? " is-active" : ""}`}
                       onClick={() => onStyleChange({ endArrowhead: option.value })}
                       aria-label={`${option.label} end arrowhead`}
                       title={`End: ${option.label}`}
-                      aria-pressed={styleState.endArrowhead === option.value}
+                      aria-pressed={active}
                     >
                       {renderArrowheadIcon(option.value, "end")}
                     </button>
-                  ))}
-                </div>
+                  );
+                })}
               </div>
-            </section>
+            </div>
+          </PropSection>
+        ) : null}
 
-            <section className="prop-section">
-              <span className="prop-label">Font family</span>
-              <div className="prop-options">
-                {FONT_FAMILY_OPTIONS.map((option) => (
+        {show("fontFamily") ? (
+          <PropSection id="fontFamily" label="Font family">
+            <div className="prop-options">
+              {FONT_FAMILY_OPTIONS.map((option) => {
+                const active = Number(styleState.fontFamily) === option.value;
+                return (
                   <button
                     key={option.value}
                     type="button"
-                    className={`prop-option prop-option--font${Number(styleState.fontFamily) === option.value ? " is-active" : ""}`}
+                    className={`prop-option prop-option--font${active ? " is-active" : ""}`}
                     onClick={() => onStyleChange({ fontFamily: option.value })}
                     aria-label={option.label}
                     title={option.label}
-                    aria-pressed={Number(styleState.fontFamily) === option.value}
+                    aria-pressed={active}
                   >
                     {option.value === FONT_FAMILY.Excalifont ? (
                       <PenLine size={16} strokeWidth={1.9} />
@@ -355,29 +459,35 @@ const renderArrowheadIcon = (value: ArrowheadValue, side: "start" | "end") => {
                       <span className="prop-font-glyph prop-font-glyph--code">&lt;/&gt;</span>
                     )}
                   </button>
-                ))}
-              </div>
-            </section>
+                );
+              })}
+            </div>
+          </PropSection>
+        ) : null}
 
-            <section className="prop-section">
-              <span className="prop-label">Font size</span>
-              <div className="prop-options prop-options--compact">
-                {FONT_SIZES.map((size) => (
+        {show("fontSize") ? (
+          <PropSection id="fontSize" label="Font size">
+            <div className="prop-options">
+              {FONT_SIZES.map((size) => {
+                const active = Number(styleState.fontSize) === size.value;
+                return (
                   <button
                     key={size.value}
                     type="button"
-                    className={`prop-option prop-option--text${Number(styleState.fontSize) === size.value ? " is-active" : ""}`}
+                    className={`prop-option prop-option--text${active ? " is-active" : ""}`}
                     onClick={() => onStyleChange({ fontSize: size.value })}
                     aria-label={size.label}
                     title={size.label}
-                    aria-pressed={Number(styleState.fontSize) === size.value}
+                    aria-pressed={active}
                   >
                     {size.short}
                   </button>
-                ))}
-              </div>
-            </section>
-          </div>
-        </aside>
+                );
+              })}
+            </div>
+          </PropSection>
+        ) : null}
+      </div>
+    </aside>
   );
 }

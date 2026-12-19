@@ -15,6 +15,7 @@ import { enterLinearPointEditor, fingerprintOf } from "../lib/editor-utils";
 import { isBoundLabel } from "../lib/element-actions";
 import type {
   ArrowheadValue,
+  SelectionInfo,
   StyleArrowType,
   StyleEdge,
   StyleState,
@@ -58,7 +59,7 @@ export type UseSceneChangeOptions = {
   setTheme: (theme: Theme) => void;
   setActiveTool: (tool: ToolType) => void;
   setZoomPercent: (value: number) => void;
-  setSelectionInfo: Dispatch<SetStateAction<{ count: number; allLocked: boolean }>>;
+  setSelectionInfo: Dispatch<SetStateAction<SelectionInfo>>;
   setStyleState: (style: StyleState) => void;
   setElementCount: (count: number) => void;
   setShowWelcome: (show: boolean) => void;
@@ -124,11 +125,31 @@ export function useSceneChange({
       const primarySelected = selectedLive.filter((el) => !isBoundLabel(el, selectedMap));
       const selectedCount = primarySelected.length;
       const allLocked = selectedCount > 0 && primarySelected.every((el) => el.locked);
-      setSelectionInfo((prev) =>
-        prev.count === selectedCount && prev.allLocked === allLocked
+      const selectedTypes = Array.from(new Set(primarySelected.map((el) => el.type))).sort();
+      const hasBoundText =
+        selectedCount > 0 &&
+        primarySelected.every((el) => {
+          if (el.type === "text") return true;
+          const bound = el.boundElements?.find((item) => item.type === "text");
+          if (!bound) return false;
+          return elements.some(
+            (candidate) =>
+              candidate.id === bound.id &&
+              !candidate.isDeleted &&
+              candidate.type === "text",
+          );
+        });
+      setSelectionInfo((prev) => {
+        const sameTypes =
+          prev.types.length === selectedTypes.length &&
+          prev.types.every((type, index) => type === selectedTypes[index]);
+        return prev.count === selectedCount &&
+          prev.allLocked === allLocked &&
+          prev.hasBoundText === hasBoundText &&
+          sameTypes
           ? prev
-          : { count: selectedCount, allLocked },
-      );
+          : { count: selectedCount, allLocked, types: selectedTypes, hasBoundText };
+      });
 
       let textEl:
         | (OrderedExcalidrawElement & { fontSize?: number; fontFamily?: number })

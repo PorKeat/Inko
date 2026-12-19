@@ -43,7 +43,13 @@ import { useBoardPersistence } from "./hooks/useBoardPersistence";
 import { useBoardSession } from "./hooks/useBoardSession";
 
 import { DEFAULT_TITLE, LIGHT_PAPER, UI_OPTIONS } from "./lib/constants";
-import type { StylePatch, StyleState, Theme, ToolType } from "./lib/types";
+import type {
+  SelectionInfo,
+  StylePatch,
+  StyleState,
+  Theme,
+  ToolType,
+} from "./lib/types";
 import { focusCanvas, sendUndoShortcut } from "./lib/editor-utils";
 
 
@@ -73,7 +79,12 @@ export default function InkoEditor({ autoSample = false }: { autoSample?: boolea
     bg: LIGHT_PAPER,
   });
   const [sidebarOpen, setSidebarOpen] = useState(false);
-  const [selectionInfo, setSelectionInfo] = useState({ count: 0, allLocked: false });
+  const [selectionInfo, setSelectionInfo] = useState<SelectionInfo>({
+    count: 0,
+    allLocked: false,
+    types: [],
+    hasBoundText: false,
+  });
   const [zoomPercent, setZoomPercent] = useState(100);
 
   const [drawerOpen, setDrawerOpen] = useState(false);

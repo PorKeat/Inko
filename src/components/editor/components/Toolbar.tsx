@@ -16,11 +16,11 @@ import {
   Type,
   Unlock,
 } from "lucide-react";
-import type { ToolType } from "../lib/types";
+import type { SelectionInfo, ToolType } from "../lib/types";
 
 type ToolbarProps = {
   activeTool: ToolType;
-  selectionInfo: { count: number; allLocked: boolean };
+  selectionInfo: SelectionInfo;
   onActivateTool: (type: ToolType) => void;
   onLockCommand: () => void;
   onPickImage: () => void;
